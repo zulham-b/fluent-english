@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fluent English — AI English Learning Dashboard</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root,
     [data-theme="orange"] {
@@ -638,11 +638,11 @@
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
 
   <script>
-    const APPS_SCRIPT_API_URL = '[https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRaUf6gq_rBTVSjkDxAhagszciI6dWrgW/exec](https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRaUf6gq_rBTVSjkDxAhagszciI6dWrgW/exec)';
+    const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRaUf6gq_rBTVSjkDxAhagszciI6dWrgW/exec';
 
     function hasValidApiUrl() {
       return typeof APPS_SCRIPT_API_URL === 'string' &&
-        APPS_SCRIPT_API_URL.startsWith('[https://script.google.com/macros/s/](https://script.google.com/macros/s/)') &&
+        APPS_SCRIPT_API_URL.startsWith('https://script.google.com/macros/s/') &&
         !APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC');
     }
 
@@ -680,7 +680,7 @@
 
     function makeAvatarSvg(bg1, bg2, emoji, label) {
       const svg =
-        '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" viewBox="0 0 320 320">' +
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">' +
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
         '<stop offset="0%" stop-color="' + bg1 + '"/><stop offset="100%" stop-color="' + bg2 + '"/>' +
         '</linearGradient></defs>' +
@@ -738,7 +738,6 @@
       { q: 'Meminta lawan bicara mengulang ucapannya dengan sopan:', options: ['What? Repeat again!', 'Speak louder please, I cannot listen.', 'Sorry, could you say that again, please?'], answer: 2, explain: '"Could you say that again, please?" sangat sopan.' }
     ];
 
-    // --- PRIORITAS SUARA MULTILINGUAL NATURAL (TIDAK KAKU) ---
     function isVoiceBilingualOrIndo(v) {
       if (!v) return false;
       const name = (v.name || '').toLowerCase();
@@ -778,24 +777,20 @@
 
       const isNeural = name.includes('natural') || name.includes('online');
 
-      // Peringkat #1 mutlak: Andrew/Brian/Ava/Emma Multilingual Neural (luwes Inggris + bisa Indo!)
       if (isMulti && isNeural) {
         score += 150;
         if (gender === 'male' && (name.includes('andrew') || name.includes('brian'))) score += 45;
         if (gender === 'female' && (name.includes('ava') || name.includes('emma'))) score += 45;
         if (lang.startsWith('en-us')) score += 15;
       } else if (isEn && isNeural) {
-        // Peringkat #2: Neural English natural (Guy, Steffan, Aria, Jenny)
         score += 105;
         if (lang.startsWith('en-us')) score += 10;
       } else if (isId && isNeural) {
-        // Peringkat #3: Ardi/Gadis (bagus untuk Indo penuh, tapi kaku jika membaca kalimat Inggris)
         score += 65;
       } else if (name.includes('google')) {
         score += 40;
       }
 
-      // Penalti berat suara Windows lama yang kaku seperti robot
       if (name.includes('david') || name.includes('zira') || name.includes('mark') || name.includes('hazel')) {
         score -= 60;
       }
@@ -902,7 +897,6 @@
       } else {
         utter.lang = 'en-US';
       }
-      // Pitch wajib 1.0 agar prosodi suara Neural Edge tetap halus dan natural
       utter.rate = Number(APP.profile.speechRate) || 1.0;
       utter.pitch = 1.0;
 
@@ -920,7 +914,6 @@
         document.getElementById('voiceStatus').textContent = 'Giliranmu! Tap to Speak.';
       };
 
-      // Jeda 40ms setelah cancel() mencegah suku kata pertama terpotong di Edge
       setTimeout(() => window.speechSynthesis.speak(utter), 40);
     }
 
@@ -1401,9 +1394,7 @@
             showToast('🎉 LEVEL UP! Kamu naik ke Level ' + synced.newLevel + '!');
           }
         })
-        .withFailureHandler(() => {
-          // Jangan ganggu percakapan yang sedang berlangsung jika sync latar belakang telat
-        })
+        .withFailureHandler(() => {})
         .syncTurnToSheet({
           userMessage: userMessage,
           mode: mode,
@@ -1441,9 +1432,7 @@
           APP.lastTutorResponse = res;
           APP.voiceHistory.push({ role: 'model', text: res.reply });
           renderTutorReplyBubble(wrap, res);
-          // Langsung bicara tanpa menunggu Google Sheets!
           speakTutorResponse(res);
-          // Simpan progres & evaluasi ke Google Sheets di latar belakang
           syncTurnInBackground(text, 'Voice Conversation', scenario, res);
         })
         .withFailureHandler((err) => {
