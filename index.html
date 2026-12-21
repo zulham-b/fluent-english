@@ -85,9 +85,7 @@
     .cta-gradient {
       background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
     }
-    .surface-subtle {
-      background: var(--surface-subtle);
-    }
+    .surface-subtle { background: var(--surface-subtle); }
     .text-muted { color: var(--text-muted); }
     .pulse-ring {
       animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
@@ -125,7 +123,7 @@
       <div class="w-9 h-9 rounded-xl hero-gradient flex items-center justify-center text-white font-extrabold text-sm shadow">FE</div>
       <span class="font-extrabold tracking-tight">Fluent English</span>
     </div>
-    <button onclick="toggleSidebar()" class="p-2 rounded-xl surface-subtle border border-orange-200/60">
+    <button onclick="toggleSidebar()" class="p-2 rounded-xl surface-subtle border border-orange-200/60" aria-label="Menu">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
   </div>
@@ -159,10 +157,10 @@
       <div class="rounded-2xl surface-subtle border border-orange-200/70 p-4">
         <div class="flex items-center justify-between text-xs font-extrabold mb-2">
           <span>KEEP LEARNING EVERYDAY</span>
-          <span id="sidebarGoalText" class="text-orange-600">3/10</span>
+          <span id="sidebarGoalText" class="text-orange-600">0/10</span>
         </div>
         <div class="w-full h-2 bg-white/80 rounded-full overflow-hidden">
-          <div id="sidebarGoalBar" class="h-full cta-gradient rounded-full transition-all duration-500" style="width: 30%"></div>
+          <div id="sidebarGoalBar" class="h-full cta-gradient rounded-full transition-all duration-500" style="width: 0%"></div>
         </div>
         <p class="text-[11px] text-muted mt-2 leading-relaxed">Your next masterpiece could be just around the corner.</p>
       </div>
@@ -207,7 +205,7 @@
                 <button onclick="switchTab('lesson')" class="text-sm font-bold text-orange-600 hover:underline">See All →</button>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <button onclick="switchTab('voice')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition group">
+                <button onclick="switchTab('voice')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
                     <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">🎙️</div>
                     <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Popular</span>
@@ -215,7 +213,7 @@
                   <h4 class="font-extrabold text-base mt-4">Voice Conversation</h4>
                   <p class="text-xs text-muted mt-1">Speak naturally with real-time AI voice partner</p>
                 </button>
-                <button onclick="switchTab('chat')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition group">
+                <button onclick="switchTab('chat')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
                     <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">💬</div>
                     <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Auto Correct</span>
@@ -223,7 +221,7 @@
                   <h4 class="font-extrabold text-base mt-4">Text Chat</h4>
                   <p class="text-xs text-muted mt-1">Type &amp; chat with instant grammar &amp; vocab feedback</p>
                 </button>
-                <button onclick="switchTab('lesson')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition group">
+                <button onclick="switchTab('lesson')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
                     <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">📘</div>
                     <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Structured</span>
@@ -231,7 +229,7 @@
                   <h4 class="font-extrabold text-base mt-4">Daily Lesson</h4>
                   <p class="text-xs text-muted mt-1">Learn step by step with practical daily phrases</p>
                 </button>
-                <button onclick="switchTab('fun')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition group">
+                <button onclick="switchTab('fun')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
                     <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">🎮</div>
                     <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">+XP Boost</span>
@@ -255,7 +253,7 @@
                   <div class="relative w-32 h-32">
                     <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
                       <circle cx="60" cy="60" r="50" stroke="rgba(148,163,184,0.25)" stroke-width="11" fill="none" />
-                      <circle id="overallRing" cx="60" cy="60" r="50" stroke="url(#scoreGrad)" stroke-width="11" stroke-linecap="round" fill="none" stroke-dasharray="314" stroke-dashoffset="63" class="transition-all duration-700" />
+                      <circle id="overallRing" cx="60" cy="60" r="50" stroke="url(#scoreGrad)" stroke-width="11" stroke-linecap="round" fill="none" stroke-dasharray="314" stroke-dashoffset="90" class="transition-all duration-700" />
                       <defs>
                         <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                           <stop offset="0%" stop-color="#ea580c" />
@@ -264,27 +262,27 @@
                       </defs>
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center">
-                      <span id="overallScoreText" class="text-2xl font-extrabold">80%</span>
+                      <span id="overallScoreText" class="text-2xl font-extrabold">71%</span>
                       <span class="text-[11px] font-semibold text-muted">Overall Score</span>
                     </div>
                   </div>
                 </div>
                 <div class="md:col-span-8 space-y-3.5">
                   <div>
-                    <div class="flex justify-between text-xs font-bold mb-1"><span>🎧 Listening</span><span id="valListening" class="text-orange-600">82%</span></div>
-                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barListening" class="h-full bg-orange-500 rounded-full transition-all duration-500" style="width:82%"></div></div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>🎧 Listening</span><span id="valListening" class="text-orange-600">75%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barListening" class="h-full bg-orange-500 rounded-full transition-all duration-500" style="width:75%"></div></div>
                   </div>
                   <div>
-                    <div class="flex justify-between text-xs font-bold mb-1"><span>🗣️ Speaking</span><span id="valSpeaking" class="text-rose-500">78%</span></div>
-                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barSpeaking" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width:78%"></div></div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>🗣️ Speaking</span><span id="valSpeaking" class="text-rose-500">72%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barSpeaking" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width:72%"></div></div>
                   </div>
                   <div>
-                    <div class="flex justify-between text-xs font-bold mb-1"><span>📚 Vocabulary</span><span id="valVocabulary" class="text-emerald-500">76%</span></div>
-                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barVocabulary" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width:76%"></div></div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>📚 Vocabulary</span><span id="valVocabulary" class="text-emerald-500">70%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barVocabulary" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width:70%"></div></div>
                   </div>
                   <div>
-                    <div class="flex justify-between text-xs font-bold mb-1"><span>✍️ Grammar</span><span id="valGrammar" class="text-amber-500">74%</span></div>
-                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barGrammar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width:74%"></div></div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>✍️ Grammar</span><span id="valGrammar" class="text-amber-500">68%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barGrammar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width:68%"></div></div>
                   </div>
                 </div>
               </div>
@@ -327,7 +325,7 @@
               <div>
                 <p class="text-xs font-bold text-muted uppercase tracking-wider">Your Streak</p>
                 <div class="flex items-baseline gap-1.5 mt-1">
-                  <span id="streakDays" class="text-3xl font-extrabold">12</span>
+                  <span id="streakDays" class="text-3xl font-extrabold">1</span>
                   <span class="text-sm font-bold">Days</span>
                 </div>
                 <p class="text-xs font-semibold text-orange-500 mt-0.5">Keep going! 🔥</p>
@@ -348,7 +346,7 @@
 
       <!-- VOICE -->
       <section id="tab-voice" class="tab-view hidden space-y-5">
-        <div class="glass-card rounded-3xl p-6">
+        <div class="glass-card rounded-3xl p-5 md:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
               <h2 class="text-xl font-extrabold">🎙️ Voice Conversation</h2>
@@ -366,14 +364,14 @@
             </div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-5 flex flex-col items-center text-center p-6 rounded-3xl surface-subtle border border-orange-200/70">
+            <div class="lg:col-span-5 flex flex-col items-center text-center p-5 md:p-6 rounded-3xl surface-subtle border border-orange-200/70">
               <div class="relative mb-4">
                 <div id="voicePulseRing" class="hidden absolute -inset-3 rounded-full bg-orange-400/40 pulse-ring"></div>
-                <img id="imgVoiceTutor" alt="Voice Tutor" class="relative w-44 h-44 rounded-full object-cover object-top border-4 border-white shadow-xl" />
+                <img id="imgVoiceTutor" alt="Voice Tutor" class="relative w-32 h-32 md:w-44 md:h-44 rounded-full object-cover object-top border-4 border-white shadow-xl" />
               </div>
               <h3 id="voiceTutorName" class="font-extrabold text-lg">AI Tutor (Male)</h3>
               <p id="voiceStatus" class="text-xs font-semibold text-orange-600 mt-1">Siap mendengarkan suaramu</p>
-              <div class="mt-6 flex items-center gap-3">
+              <div class="mt-5 flex items-center gap-3">
                 <button id="btnMicRecord" onclick="toggleVoiceRecognition()" class="px-6 py-3.5 rounded-2xl cta-gradient text-white font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center gap-2">
                   <span>🎙️</span> <span id="micBtnLabel">Tap to Speak</span>
                 </button>
@@ -463,10 +461,10 @@
       <!-- PROGRESS -->
       <section id="tab-progress" class="tab-view hidden space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">OVERALL SCORE</p><p id="progOverall" class="text-3xl font-extrabold text-orange-600 mt-1">80%</p></div>
-          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">STREAK</p><p id="progStreak" class="text-3xl font-extrabold text-amber-500 mt-1">12 Days</p></div>
+          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">OVERALL SCORE</p><p id="progOverall" class="text-3xl font-extrabold text-orange-600 mt-1">71%</p></div>
+          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">STREAK</p><p id="progStreak" class="text-3xl font-extrabold text-amber-500 mt-1">1 Days</p></div>
           <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">KOSAKATA TERSIMPAN</p><p id="progVocabCount" class="text-3xl font-extrabold text-emerald-500 mt-1">0</p></div>
-          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">DATABASE SHEETS</p><a id="sheetLinkBtn" href="#" target="_blank" class="inline-block mt-2 text-xs font-bold text-orange-600 hover:underline">Buka Google Sheets ↗</a></div>
+          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">DATABASE SHEETS</p><a id="sheetLinkBtn" href="#" target="_blank" rel="noopener" class="inline-block mt-2 text-xs font-bold text-orange-600 hover:underline">Buka Google Sheets ↗</a></div>
         </div>
         <div class="glass-card rounded-3xl p-6">
           <h3 class="text-lg font-extrabold mb-4">📚 Vocabulary Bank Saya</h3>
@@ -531,7 +529,14 @@
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
 
   <script>
+    // Ganti URL ini jika kamu membuat "New deployment" di Google Apps Script.
     const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRAuF6gq_rBTVSjkDxAhagszcil6dWrgW/exec';
+
+    function hasValidApiUrl() {
+      return typeof APPS_SCRIPT_API_URL === 'string' &&
+        APPS_SCRIPT_API_URL.startsWith('https://script.google.com/macros/s/') &&
+        !APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC');
+    }
 
     if (typeof google === 'undefined' || !google.script || !google.script.run) {
       function createRunner(onSuccess, onFailure) {
@@ -548,14 +553,21 @@
               })
               .then(async (r) => {
                 const txt = await r.text();
-                try { return JSON.parse(txt); }
-                catch (_) { throw new Error('Respons Apps Script bukan JSON. Cek deployment Web app (Execute as: Me, Who has access: Anyone).'); }
+                try {
+                  return JSON.parse(txt);
+                } catch (_) {
+                  throw new Error('Respons Apps Script bukan JSON. Pastikan Deploy Web app: Execute as Me, Who has access: Anyone.');
+                }
               })
-              .then(res => {
-                if (res.ok === false || res.error) throw new Error(res.error || 'Gagal memproses permintaan.');
+              .then((res) => {
+                if (!res || res.ok === false || res.error) {
+                  throw new Error((res && res.error) || 'Gagal memproses permintaan.');
+                }
                 if (onSuccess) onSuccess(res.data);
               })
-              .catch(err => { if (onFailure) onFailure(err); });
+              .catch((err) => {
+                if (onFailure) onFailure(err);
+              });
             };
           }
         });
@@ -563,21 +575,42 @@
       window.google = { script: { run: createRunner(null, null) } };
     }
 
+    function makeAvatarSvg(bg1, bg2, emoji, label) {
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + bg1 + '"/><stop offset="100%" stop-color="' + bg2 + '"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="320" height="320" fill="url(#g)"/>' +
+        '<circle cx="160" cy="135" r="76" fill="rgba(255,255,255,0.22)"/>' +
+        '<text x="160" y="162" font-size="92" text-anchor="middle">' + emoji + '</text>' +
+        '<text x="160" y="255" font-size="22" font-family="sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle">' + label + '</text>' +
+        '</svg>';
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const FALLBACK_AVATARS = {
+      male: makeAvatarSvg('#fb923c', '#ea580c', '🧑‍🏫', 'Male Coach'),
+      female: makeAvatarSvg('#f472b6', '#ea580c', '👩‍🏫', 'Female Coach'),
+      duo: makeAvatarSvg('#fdba74', '#f97316', '🗣️', 'AI Coach Duo')
+    };
+
     const APP = {
       profile: {
-        name: 'Zulham', tutorGender: 'male', tutorAvatarKey: 'male', streak: 12,
-        progress: { overall: 80, listening: 82, speaking: 78, vocabulary: 76, grammar: 74 },
-        dailyGoal: 10, todayTurns: 3, speechRate: 1.0, theme: 'orange'
+        name: 'Zulham', tutorGender: 'male', tutorAvatarKey: 'male', streak: 1,
+        progress: { overall: 71, listening: 75, speaking: 72, vocabulary: 70, grammar: 68 },
+        dailyGoal: 10, todayTurns: 0, speechRate: 1.0, theme: 'orange'
       },
       characters: {}, resolvedImages: {}, vocab: [], lessons: [],
       chatScenario: 'Daily Conversation', chatHistory: [], voiceHistory: [],
       lastTutorReply: "Hi! How are you today? Let's practice English together!",
-      isRecording: false, recognition: null, quizIndex: 0, quizScore: 0
+      isRecording: false, recognition: null, lastTranscript: '', lastTranscriptAt: 0,
+      quizIndex: 0, quizScore: 0, quizAnswered: false
     };
 
     const FUN_QUIZ = [
       { q: 'Kamu ingin memesan kopi dengan sopan di kafe. Mana yang paling natural?', options: ['Give me one coffee now.', 'Could I get an iced latte, please?', 'I want you make coffee for me.'], answer: 1, explain: '"Could I get..., please?" paling natural dan sopan.' },
-      { q: 'Temanmu stres karena deadline. Respons empatik yang natural:', options: ['That sounds really tough. Hang in there!', 'You are very stress, don\'t stress.', 'Deadline is your problem, good luck.'], answer: 0, explain: '"Hang in there!" artinya tetap semangat bertahan.' },
+      { q: 'Temanmu stres karena deadline. Respons empatik yang natural:', options: ['That sounds really tough. Hang in there!', "You are very stress, don't stress.", 'Deadline is your problem, good luck.'], answer: 0, explain: '"Hang in there!" artinya tetap semangat bertahan.' },
       { q: 'Kamu belum sempat balas pesan rekan kerja. Kalimat profesional:', options: ['Sorry I forgot you.', 'Thanks for your patience! Let me get back to you right away.', 'Why you send many messages?'], answer: 1, explain: '"Thanks for your patience!" terdengar ramah dan profesional.' },
       { q: 'Meminta lawan bicara mengulang ucapannya dengan sopan:', options: ['What? Repeat again!', 'Speak louder please, I cannot listen.', 'Sorry, could you say that again, please?'], answer: 2, explain: '"Could you say that again, please?" sangat sopan.' }
     ];
@@ -585,15 +618,16 @@
     window.addEventListener('DOMContentLoaded', () => {
       const savedTheme = localStorage.getItem('fluent_theme') || 'orange';
       applyTheme(savedTheme, false);
+      applyActiveTutorImages();
       renderQuiz();
 
-      if (!APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC')) {
+      if (hasValidApiUrl()) {
         google.script.run
           .withSuccessHandler(onDashboardLoaded)
-          .withFailureHandler(err => {
+          .withFailureHandler((err) => {
             const banner = document.getElementById('loadingBanner');
             banner.className = 'mb-4 px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold';
-            banner.textContent = 'Gagal memuat data: ' + err.message;
+            banner.textContent = 'Gagal memuat data: ' + err.message + ' — Cek Deploy Apps Script (Who has access: Anyone & New version).';
           })
           .getDashboardData();
       } else {
@@ -607,7 +641,7 @@
       document.documentElement.setAttribute('data-theme', valid);
       localStorage.setItem('fluent_theme', valid);
 
-      document.querySelectorAll('.theme-btn').forEach(btn => {
+      document.querySelectorAll('.theme-btn').forEach((btn) => {
         if (btn.dataset.themeBtn === valid) {
           btn.className = 'theme-btn py-2.5 px-3 rounded-xl border-2 border-orange-500 cta-gradient text-white text-xs font-bold';
         } else {
@@ -615,29 +649,29 @@
         }
       });
 
-      if (syncServer && !APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC')) {
+      if (syncServer && hasValidApiUrl()) {
         google.script.run.saveSettings({ theme: valid });
       }
     }
 
     function onDashboardLoaded(data) {
       document.getElementById('loadingBanner').classList.add('hidden');
-      APP.profile = data.profile;
+      APP.profile = data.profile || APP.profile;
       APP.characters = data.characters || {};
       APP.vocab = data.vocab || [];
       APP.lessons = data.lessons || [];
-      if (data.profile && data.profile.theme) applyTheme(data.profile.theme, false);
+      if (APP.profile.theme) applyTheme(APP.profile.theme, false);
 
-      document.getElementById('todayTipText').textContent = data.tip;
+      if (data.tip) document.getElementById('todayTipText').textContent = data.tip;
       if (data.sheetUrl) document.getElementById('sheetLinkBtn').href = data.sheetUrl;
 
       const apiBox = document.getElementById('apiKeyStatusBox');
       if (data.hasApiKey) {
         apiBox.className = 'p-4 rounded-2xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
-        apiBox.textContent = '✅ Gemini API Aktif — AI Tutor terhubung ke Gemini 2.5 Flash.';
+        apiBox.textContent = '✅ Gemini API Aktif — AI Tutor terhubung langsung ke Google Sheets & Gemini.';
       } else {
         apiBox.className = 'p-4 rounded-2xl text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800';
-        apiBox.textContent = 'ℹ️ Mode Demo Aktif — Tambahkan GEMINI_API_KEY di Script Properties Apps Script pribadi agar AI Tutor dinamis.';
+        apiBox.textContent = 'ℹ️ Mode Demo Aktif — Tambahkan GEMINI_API_KEY di Project Settings → Script Properties pada Apps Script agar AI menjawab dinamis.';
       }
 
       syncProfileUI();
@@ -651,8 +685,9 @@
       const thumbsWrap = document.getElementById('avatarThumbs');
       thumbsWrap.innerHTML = '';
 
-      keys.forEach(key => {
+      keys.forEach((key) => {
         const item = APP.characters[key];
+        if (!item || !item.url) return;
         APP.resolvedImages[key] = item.url;
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -661,6 +696,7 @@
         btn.className = 'avatar-thumb w-9 h-9 rounded-xl overflow-hidden border-2 border-orange-200 hover:border-orange-500 transition';
         const img = document.createElement('img');
         img.src = item.url;
+        img.alt = key;
         img.className = 'w-full h-full object-cover object-top';
         img.onerror = () => loadBase64Fallback(key, item.id, img);
         btn.appendChild(img);
@@ -668,39 +704,63 @@
       });
 
       const duoEl = document.getElementById('imgHeroDuo');
-      if (APP.characters.duo) {
+      if (APP.characters.duo && APP.characters.duo.url) {
         duoEl.src = APP.characters.duo.url;
         duoEl.onerror = () => loadBase64Fallback('duo', APP.characters.duo.id, duoEl);
+      } else {
+        duoEl.src = FALLBACK_AVATARS.duo;
       }
       applyActiveTutorImages();
     }
 
     function loadBase64Fallback(key, fileId, imgEl) {
-      if (imgEl.dataset.fallbackTried) return;
+      if (imgEl.dataset.fallbackTried || !fileId) {
+        imgEl.src = FALLBACK_AVATARS[key] || FALLBACK_AVATARS.male;
+        return;
+      }
       imgEl.dataset.fallbackTried = '1';
       google.script.run
-        .withSuccessHandler(dataUri => {
+        .withSuccessHandler((dataUri) => {
           if (dataUri) {
             APP.resolvedImages[key] = dataUri;
             imgEl.src = dataUri;
-            applyActiveTutorImages();
+          } else {
+            imgEl.src = FALLBACK_AVATARS[key] || FALLBACK_AVATARS.male;
           }
+          applyActiveTutorImages();
+        })
+        .withFailureHandler(() => {
+          imgEl.src = FALLBACK_AVATARS[key] || FALLBACK_AVATARS.male;
         })
         .getCharacterImageBase64(fileId);
     }
 
     function applyActiveTutorImages() {
-      const key = APP.profile.tutorAvatarKey || APP.profile.tutorGender || 'male';
-      const src = APP.resolvedImages[key] || (APP.characters[key] && APP.characters[key].url) || '';
-      ['imgHomeTutor', 'imgVoiceTutor', 'imgChatTutor'].forEach(id => {
+      const gender = APP.profile.tutorGender === 'female' ? 'female' : 'male';
+      const key = APP.profile.tutorAvatarKey || gender;
+      const src = APP.resolvedImages[key] ||
+        (APP.characters[key] && APP.characters[key].url) ||
+        FALLBACK_AVATARS[gender];
+
+      ['imgHomeTutor', 'imgVoiceTutor', 'imgChatTutor'].forEach((id) => {
         const el = document.getElementById(id);
-        if (el && src) {
-          el.src = src;
-          el.onerror = () => { if (APP.characters[key]) loadBase64Fallback(key, APP.characters[key].id, el); };
-        }
+        if (!el) return;
+        el.src = src;
+        el.onerror = () => {
+          if (APP.characters[key] && APP.characters[key].id) {
+            loadBase64Fallback(key, APP.characters[key].id, el);
+          } else {
+            el.src = FALLBACK_AVATARS[gender];
+          }
+        };
       });
 
-      const isFemale = APP.profile.tutorGender === 'female';
+      const duoEl = document.getElementById('imgHeroDuo');
+      if (duoEl && !duoEl.getAttribute('src')) {
+        duoEl.src = FALLBACK_AVATARS.duo;
+      }
+
+      const isFemale = gender === 'female';
       const label = isFemale ? 'AI Tutor (Female)' : 'AI Tutor (Male)';
       document.getElementById('voiceTutorName').textContent = label;
       document.getElementById('chatTutorHeader').textContent = label;
@@ -714,16 +774,19 @@
       APP.profile.tutorAvatarKey = gender;
       selectTutorVisualOnly(gender);
       applyActiveTutorImages();
-      if (!APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC')) {
+      if (hasValidApiUrl()) {
         google.script.run.saveSettings({ tutorGender: gender, tutorAvatarKey: gender });
       }
     }
 
     function switchAvatarKey(key) {
       APP.profile.tutorAvatarKey = key;
-      if (key === 'male' || key === 'female') { APP.profile.tutorGender = key; selectTutorVisualOnly(key); }
+      if (key === 'male' || key === 'female') {
+        APP.profile.tutorGender = key;
+        selectTutorVisualOnly(key);
+      }
       applyActiveTutorImages();
-      if (!APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC')) {
+      if (hasValidApiUrl()) {
         google.script.run.saveSettings({ tutorGender: APP.profile.tutorGender, tutorAvatarKey: key });
       }
       showToast('Karakter AI Tutor diperbarui!');
@@ -748,7 +811,7 @@
       document.getElementById('valGrammar').textContent = pr.grammar + '%';
       document.getElementById('barGrammar').style.width = pr.grammar + '%';
 
-      const pct = Math.min(100, Math.round((p.todayTurns / p.dailyGoal) * 100));
+      const pct = Math.min(100, Math.round((p.todayTurns / Math.max(1, p.dailyGoal)) * 100));
       document.getElementById('sidebarGoalText').textContent = p.todayTurns + '/' + p.dailyGoal;
       document.getElementById('sidebarGoalBar').style.width = pct + '%';
 
@@ -773,10 +836,10 @@
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+      document.querySelectorAll('.tab-view').forEach((sec) => sec.classList.add('hidden'));
       const el = document.getElementById('tab-' + tabName);
       if (el) el.classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(btn => {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
         btn.classList.toggle('nav-active', btn.dataset.tab === tabName);
       });
       const sidebar = document.getElementById('sidebar');
@@ -788,7 +851,10 @@
       document.getElementById('sidebarBackdrop').classList.toggle('hidden');
     }
 
-    function startQuickVoice() { switchTab('voice'); speakEnglish(APP.lastTutorReply); }
+    function startQuickVoice() {
+      switchTab('voice');
+      speakEnglish(APP.lastTutorReply);
+    }
 
     function speakEnglish(text) {
       if (!('speechSynthesis' in window) || !text) return;
@@ -811,9 +877,11 @@
 
     function toggleSpeechRate() {
       const rates = [0.8, 1.0, 1.15];
-      APP.profile.speechRate = rates[(rates.indexOf(Number(APP.profile.speechRate)) + 1) % rates.length];
-      document.getElementById('btnSpeechRate').textContent = '🔊 Speed: ' + APP.profile.speechRate + 'x';
-      showToast('Kecepatan suara: ' + APP.profile.speechRate + 'x');
+      const next = rates[(rates.indexOf(Number(APP.profile.speechRate)) + 1) % rates.length];
+      APP.profile.speechRate = next;
+      document.getElementById('btnSpeechRate').textContent = '🔊 Speed: ' + next + 'x';
+      if (hasValidApiUrl()) google.script.run.saveSettings({ speechRate: next });
+      showToast('Kecepatan suara: ' + next + 'x');
     }
 
     function toggleVoiceRecognition() {
@@ -821,28 +889,65 @@
       const warn = document.getElementById('micWarning');
       if (!SpeechRec) {
         warn.classList.remove('hidden');
-        warn.textContent = 'Gunakan Google Chrome (Android/Desktop) atau Safari iOS terbaru untuk mikrofon.';
+        warn.textContent = 'Browser ini belum mendukung rekaman suara. Gunakan Google Chrome (Android/Desktop) atau Safari iOS terbaru.';
         return;
       }
-      if (APP.isRecording && APP.recognition) { APP.recognition.stop(); return; }
+      if (APP.isRecording && APP.recognition) {
+        APP.recognition.stop();
+        return;
+      }
+
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
       const rec = new SpeechRec();
       rec.lang = 'en-US';
+      rec.continuous = false;
       rec.interimResults = false;
+      rec.maxAlternatives = 1;
       APP.recognition = rec;
+
       rec.onstart = () => {
-        APP.isRecording = true; warn.classList.add('hidden');
+        APP.isRecording = true;
+        warn.classList.add('hidden');
         document.getElementById('voicePulseRing').classList.remove('hidden');
-        document.getElementById('voiceStatus').textContent = 'Mendengarkan...';
+        document.getElementById('voiceStatus').textContent = 'Mendengarkan... silakan bicara bahasa Inggris';
         document.getElementById('micBtnLabel').textContent = 'Stop Listening';
       };
-      rec.onresult = (ev) => sendVoiceMessage(ev.results[0][0].transcript);
-      rec.onerror = (ev) => { warn.classList.remove('hidden'); warn.textContent = 'Akses mikrofon: ' + ev.error; };
+
+      rec.onresult = (ev) => {
+        const transcript = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript || '').trim();
+        const now = Date.now();
+        if (!transcript) return;
+        if (transcript.toLowerCase() === APP.lastTranscript.toLowerCase() && now - APP.lastTranscriptAt < 1800) return;
+        APP.lastTranscript = transcript;
+        APP.lastTranscriptAt = now;
+        sendVoiceMessage(transcript);
+      };
+
+      rec.onerror = (ev) => {
+        const map = {
+          'not-allowed': 'Izin mikrofon ditolak. Pastikan dibuka lewat GitHub Pages dan izinkan mikrofon di pengaturan browser.',
+          'no-speech': 'Suara belum terdeteksi. Dekatkan mikrofon lalu coba bicara lagi.',
+          'audio-capture': 'Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.',
+          'network': 'Koneksi internet bermasalah saat mengenali suara.'
+        };
+        warn.classList.remove('hidden');
+        warn.textContent = map[ev.error] || ('Akses mikrofon: ' + ev.error);
+      };
+
       rec.onend = () => {
         APP.isRecording = false;
         document.getElementById('voicePulseRing').classList.add('hidden');
         document.getElementById('micBtnLabel').textContent = 'Tap to Speak';
       };
-      rec.start();
+
+      try {
+        rec.start();
+      } catch (err) {
+        APP.isRecording = false;
+        warn.classList.remove('hidden');
+        warn.textContent = 'Gagal memulai mikrofon: ' + err.message;
+      }
     }
 
     function handleVoiceManualSubmit(e) {
@@ -856,33 +961,48 @@
 
     function sendVoiceMessage(text) {
       const wrap = document.getElementById('voiceTranscriptList');
-      wrap.insertAdjacentHTML('beforeend', '<div class="flex justify-end"><div class="cta-gradient text-white rounded-2xl p-3.5 max-w-[85%] text-sm shadow-sm">' + escapeHtml(text) + '</div></div>');
+      wrap.insertAdjacentHTML('beforeend',
+        '<div class="flex justify-end"><div class="cta-gradient text-white rounded-2xl p-3.5 max-w-[85%] text-sm shadow-sm">' +
+        escapeHtml(text) + '</div></div>'
+      );
       wrap.scrollTop = wrap.scrollHeight;
       document.getElementById('voiceStatus').textContent = 'AI Tutor sedang berpikir...';
-      APP.voiceHistory.push({ role: 'user', text });
+      APP.voiceHistory.push({ role: 'user', text: text });
 
       google.script.run
-        .withSuccessHandler(res => {
+        .withSuccessHandler((res) => {
           APP.lastTutorReply = res.reply;
           APP.voiceHistory.push({ role: 'model', text: res.reply });
           if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
           renderTutorReplyBubble(wrap, res);
           speakEnglish(res.reply);
         })
-        .withFailureHandler(err => {
+        .withFailureHandler((err) => {
           document.getElementById('voiceStatus').textContent = 'Gagal terhubung: ' + err.message;
           showToast('Error: ' + err.message);
         })
-        .chatWithTutor({ message: text, mode: 'Voice Conversation', scenario: document.getElementById('voiceScenario').value, tutorGender: APP.profile.tutorGender, history: APP.voiceHistory });
+        .chatWithTutor({
+          message: text,
+          mode: 'Voice Conversation',
+          scenario: document.getElementById('voiceScenario').value,
+          tutorGender: APP.profile.tutorGender,
+          history: APP.voiceHistory
+        });
     }
 
     function setChatScenario(scenario, btn) {
       APP.chatScenario = scenario;
-      document.querySelectorAll('.sc-chip').forEach(b => b.className = 'sc-chip px-3 py-1.5 rounded-full text-xs font-bold surface-subtle');
+      document.querySelectorAll('.sc-chip').forEach((b) => {
+        b.className = 'sc-chip px-3 py-1.5 rounded-full text-xs font-bold surface-subtle';
+      });
       btn.className = 'sc-chip px-3 py-1.5 rounded-full text-xs font-bold cta-gradient text-white';
     }
 
-    function fillChatPrompt(txt) { const el = document.getElementById('chatInput'); el.value = txt; el.focus(); }
+    function fillChatPrompt(txt) {
+      const el = document.getElementById('chatInput');
+      el.value = txt;
+      el.focus();
+    }
 
     function handleTextChatSubmit(e) {
       e.preventDefault();
@@ -891,38 +1011,58 @@
       if (!text) return;
       input.value = '';
       const wrap = document.getElementById('chatMessages');
-      wrap.insertAdjacentHTML('beforeend', '<div class="flex justify-end"><div class="cta-gradient text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-xl text-sm shadow-sm">' + escapeHtml(text) + '</div></div>');
+      wrap.insertAdjacentHTML('beforeend',
+        '<div class="flex justify-end"><div class="cta-gradient text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-xl text-sm shadow-sm">' +
+        escapeHtml(text) + '</div></div>'
+      );
       wrap.scrollTop = wrap.scrollHeight;
       const sendBtn = document.getElementById('btnChatSend');
-      sendBtn.disabled = true; sendBtn.textContent = '...';
-      APP.chatHistory.push({ role: 'user', text });
+      sendBtn.disabled = true;
+      sendBtn.textContent = '...';
+      APP.chatHistory.push({ role: 'user', text: text });
 
       google.script.run
-        .withSuccessHandler(res => {
-          sendBtn.disabled = false; sendBtn.textContent = 'Send ➤';
+        .withSuccessHandler((res) => {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Send ➤';
           APP.lastTutorReply = res.reply;
           APP.chatHistory.push({ role: 'model', text: res.reply });
           if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
           renderTutorReplyBubble(wrap, res);
         })
-        .withFailureHandler(err => {
-          sendBtn.disabled = false; sendBtn.textContent = 'Send ➤';
+        .withFailureHandler((err) => {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Send ➤';
           showToast('Error: ' + err.message);
         })
-        .chatWithTutor({ message: text, mode: 'Text Chat', scenario: APP.chatScenario, tutorGender: APP.profile.tutorGender, history: APP.chatHistory });
+        .chatWithTutor({
+          message: text,
+          mode: 'Text Chat',
+          scenario: APP.chatScenario,
+          tutorGender: APP.profile.tutorGender,
+          history: APP.chatHistory
+        });
     }
 
     function renderTutorReplyBubble(container, res) {
       const vocabJson = res.vocab ? encodeURIComponent(JSON.stringify(res.vocab)) : '';
       const feedbackHtml = (res.betterVersion || res.feedbackIndo)
-        ? '<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-slate-800 space-y-1">' + (res.betterVersion ? '<p class="font-bold">✨ Lebih natural: "' + escapeHtml(res.betterVersion) + '"</p>' : '') + '<p>' + escapeHtml(res.feedbackIndo || '') + '</p></div>'
+        ? '<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-slate-800 space-y-1">' +
+          (res.betterVersion ? '<p class="font-bold">✨ Lebih natural: "' + escapeHtml(res.betterVersion) + '"</p>' : '') +
+          '<p>' + escapeHtml(res.feedbackIndo || '') + '</p></div>'
         : '';
       const vocabHtml = (res.vocab && res.vocab.word)
-        ? '<div class="mt-2 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-800"><div><span class="font-extrabold text-emerald-800">' + escapeHtml(res.vocab.word) + '</span> — ' + escapeHtml(res.vocab.meaning) + '</div><button onclick="saveVocabFromChip(\'' + vocabJson + '\', this)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">+ Simpan</button></div>'
+        ? '<div class="mt-2 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-800">' +
+          '<div><span class="font-extrabold text-emerald-800">' + escapeHtml(res.vocab.word) + '</span> — ' + escapeHtml(res.vocab.meaning) + '</div>' +
+          '<button onclick="saveVocabFromChip(\'' + vocabJson + '\', this)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">+ Simpan</button></div>'
         : '';
       const safeReply = encodeURIComponent(res.reply || '');
       container.insertAdjacentHTML('beforeend',
-        '<div class="flex items-start gap-2.5 max-w-2xl"><div class="glass-card rounded-2xl rounded-tl-none p-4 w-full"><div class="flex items-start justify-between gap-2"><p class="text-sm font-medium leading-relaxed">' + escapeHtml(res.reply) + '</p><button onclick="speakEnglish(decodeURIComponent(\'' + safeReply + '\'))" class="shrink-0 p-1.5 rounded-lg surface-subtle text-xs">🔊</button></div><p class="text-xs text-muted mt-1.5 italic">' + escapeHtml(res.translation || '') + '</p>' + feedbackHtml + vocabHtml + '</div></div>'
+        '<div class="flex items-start gap-2.5 max-w-2xl"><div class="glass-card rounded-2xl rounded-tl-none p-4 w-full">' +
+        '<div class="flex items-start justify-between gap-2"><p class="text-sm font-medium leading-relaxed">' + escapeHtml(res.reply) + '</p>' +
+        '<button onclick="speakEnglish(decodeURIComponent(\'' + safeReply + '\'))" class="shrink-0 p-1.5 rounded-lg surface-subtle text-xs">🔊</button></div>' +
+        '<p class="text-xs text-muted mt-1.5 italic">' + escapeHtml(res.translation || '') + '</p>' +
+        feedbackHtml + vocabHtml + '</div></div>'
       );
       container.scrollTop = container.scrollHeight;
     }
@@ -930,42 +1070,90 @@
     function saveVocabFromChip(encoded, btn) {
       const item = JSON.parse(decodeURIComponent(encoded));
       item.tutor = APP.profile.tutorGender === 'female' ? 'AI Tutor (Female)' : 'AI Tutor (Male)';
-      btn.disabled = true; btn.textContent = 'Tersimpan ✓';
-      google.script.run.withSuccessHandler(list => { APP.vocab = list; renderVocabTable(); showToast('Kosakata tersimpan!'); }).saveVocabulary(item);
+      btn.disabled = true;
+      btn.textContent = 'Tersimpan ✓';
+      google.script.run
+        .withSuccessHandler((list) => {
+          APP.vocab = list;
+          renderVocabTable();
+          showToast('Kosakata tersimpan!');
+        })
+        .withFailureHandler((err) => {
+          btn.disabled = false;
+          btn.textContent = '+ Simpan';
+          showToast('Gagal simpan: ' + err.message);
+        })
+        .saveVocabulary(item);
     }
 
     function renderLessons() {
       const wrap = document.getElementById('lessonList');
-      wrap.innerHTML = APP.lessons.map(l => {
+      wrap.innerHTML = APP.lessons.map((l) => {
+        const safePhrase = encodeURIComponent(l.phrase || '');
+        const safePrompt = encodeURIComponent(l.prompt || '');
+        const safeId = encodeURIComponent(l.id || '');
+        const safeTitle = encodeURIComponent(l.title || '');
         const badge = l.completed
           ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">✓ Selesai</span>'
           : '<span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">' + escapeHtml(l.level) + ' • ' + escapeHtml(l.duration) + '</span>';
-        return '<div class="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4"><div><div class="flex items-center justify-between mb-2">' + badge + '</div><h3 class="font-extrabold text-base">' + escapeHtml(l.title) + '</h3><div class="mt-3 p-3.5 rounded-2xl surface-subtle border border-orange-200/60"><div class="flex items-center justify-between gap-2"><p class="text-sm font-bold">"' + escapeHtml(l.phrase) + '"</p><button onclick="speakEnglish(\'' + l.phrase.replace(/'/g, "\\'") + '\')" class="px-2.5 py-1 rounded-lg glass-card text-xs font-bold">🔊 Dengar</button></div><p class="text-xs text-muted mt-1">' + escapeHtml(l.meaning) + '</p></div><p class="text-xs text-muted mt-2.5">💡 ' + escapeHtml(l.tip) + '</p></div><div class="flex gap-2"><button onclick="practiceLessonInChat(\'' + l.prompt.replace(/'/g, "\\'") + '\')" class="flex-1 py-2.5 rounded-xl surface-subtle text-xs font-bold">Latih di Chat</button><button onclick="markLessonDone(\'' + l.id + '\', \'' + l.title.replace(/'/g, "\\'") + '\')" class="flex-1 py-2.5 rounded-xl cta-gradient text-white text-xs font-bold">Tandai Selesai (+XP)</button></div></div>';
+        return '<div class="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4"><div>' +
+          '<div class="flex items-center justify-between mb-2">' + badge + '</div>' +
+          '<h3 class="font-extrabold text-base">' + escapeHtml(l.title) + '</h3>' +
+          '<div class="mt-3 p-3.5 rounded-2xl surface-subtle border border-orange-200/60">' +
+          '<div class="flex items-center justify-between gap-2"><p class="text-sm font-bold">"' + escapeHtml(l.phrase) + '"</p>' +
+          '<button onclick="speakEnglish(decodeURIComponent(\'' + safePhrase + '\'))" class="px-2.5 py-1 rounded-lg glass-card text-xs font-bold">🔊 Dengar</button></div>' +
+          '<p class="text-xs text-muted mt-1">' + escapeHtml(l.meaning) + '</p></div>' +
+          '<p class="text-xs text-muted mt-2.5">💡 ' + escapeHtml(l.tip) + '</p></div>' +
+          '<div class="flex gap-2">' +
+          '<button onclick="practiceLessonInChat(decodeURIComponent(\'' + safePrompt + '\'))" class="flex-1 py-2.5 rounded-xl surface-subtle text-xs font-bold">Latih di Chat</button>' +
+          '<button onclick="markLessonDone(decodeURIComponent(\'' + safeId + '\'), decodeURIComponent(\'' + safeTitle + '\'))" class="flex-1 py-2.5 rounded-xl cta-gradient text-white text-xs font-bold">Tandai Selesai (+XP)</button>' +
+          '</div></div>';
       }).join('');
     }
 
-    function practiceLessonInChat(promptText) { switchTab('chat'); fillChatPrompt(promptText); }
+    function practiceLessonInChat(promptText) {
+      switchTab('chat');
+      fillChatPrompt(promptText);
+    }
 
     function markLessonDone(id, title) {
-      google.script.run.withSuccessHandler(res => {
-        APP.lessons = APP.lessons.map(l => l.id === id ? { ...l, completed: true } : l);
-        if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
-        renderLessons(); showToast('Daily Lesson selesai! 🎉');
-      }).completeActivity({ type: 'lesson', id, title, score: 100, skill: 'listening' });
+      google.script.run
+        .withSuccessHandler((res) => {
+          APP.lessons = APP.lessons.map((l) => l.id === id ? Object.assign({}, l, { completed: true }) : l);
+          if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
+          renderLessons();
+          showToast('Daily Lesson selesai! 🎉');
+        })
+        .withFailureHandler((err) => showToast('Gagal menyimpan: ' + err.message))
+        .completeActivity({ type: 'lesson', id: id, title: title, score: 100, skill: 'listening' });
     }
 
     function renderQuiz() {
       const box = document.getElementById('quizContainer');
+      APP.quizAnswered = false;
       document.getElementById('quizScoreBadge').textContent = 'Score: ' + APP.quizScore;
       if (APP.quizIndex >= FUN_QUIZ.length) {
-        box.innerHTML = '<div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center text-slate-800 space-y-3"><p class="text-3xl">🏆</p><h3 class="font-extrabold text-lg">Mantap! Semua soal selesai!</h3><p class="text-sm">Skor: <b>' + APP.quizScore + ' / ' + FUN_QUIZ.length + '</b></p><button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl cta-gradient text-white text-xs font-bold">Main Lagi</button></div>';
+        box.innerHTML = '<div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center text-slate-800 space-y-3">' +
+          '<p class="text-3xl">🏆</p><h3 class="font-extrabold text-lg">Mantap! Semua soal selesai!</h3>' +
+          '<p class="text-sm">Skor: <b>' + APP.quizScore + ' / ' + FUN_QUIZ.length + '</b></p>' +
+          '<button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl cta-gradient text-white text-xs font-bold">Main Lagi</button></div>';
         return;
       }
       const q = FUN_QUIZ[APP.quizIndex];
-      box.innerHTML = '<p class="text-xs font-bold text-orange-600 uppercase">Pertanyaan ' + (APP.quizIndex + 1) + ' dari ' + FUN_QUIZ.length + '</p><h3 class="text-base font-extrabold">' + escapeHtml(q.q) + '</h3><div class="space-y-2.5">' + q.options.map((opt, idx) => '<button onclick="answerQuiz(' + idx + ')" class="w-full text-left p-4 rounded-2xl glass-card text-sm font-semibold transition">' + escapeHtml(opt) + '</button>').join('') + '</div><div id="quizFeedback" class="hidden p-4 rounded-2xl text-xs font-semibold"></div>';
+      box.innerHTML = '<p class="text-xs font-bold text-orange-600 uppercase">Pertanyaan ' + (APP.quizIndex + 1) + ' dari ' + FUN_QUIZ.length + '</p>' +
+        '<h3 class="text-base font-extrabold">' + escapeHtml(q.q) + '</h3>' +
+        '<div class="space-y-2.5">' +
+        q.options.map((opt, idx) =>
+          '<button onclick="answerQuiz(' + idx + ')" class="quiz-opt w-full text-left p-4 rounded-2xl glass-card text-sm font-semibold transition">' +
+          escapeHtml(opt) + '</button>'
+        ).join('') +
+        '</div><div id="quizFeedback" class="hidden p-4 rounded-2xl text-xs font-semibold"></div>';
     }
 
     function answerQuiz(idx) {
+      if (APP.quizAnswered) return;
+      APP.quizAnswered = true;
+      document.querySelectorAll('.quiz-opt').forEach((b) => { b.disabled = true; });
       const q = FUN_QUIZ[APP.quizIndex];
       const fb = document.getElementById('quizFeedback');
       fb.classList.remove('hidden');
@@ -973,8 +1161,10 @@
         APP.quizScore += 1;
         fb.className = 'p-4 rounded-2xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
         fb.innerHTML = '✅ Benar! ' + escapeHtml(q.explain) + ' <button onclick="nextQuiz()" class="ml-2 underline font-extrabold">Lanjut →</button>';
-        if (!APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC')) {
-          google.script.run.withSuccessHandler(res => { if (res.profile) { APP.profile = res.profile; syncProfileUI(); } }).completeActivity({ type: 'game', skill: 'grammar', score: 100 });
+        if (hasValidApiUrl()) {
+          google.script.run
+            .withSuccessHandler((res) => { if (res.profile) { APP.profile = res.profile; syncProfileUI(); } })
+            .completeActivity({ type: 'game', skill: 'grammar', score: 100 });
         }
       } else {
         fb.className = 'p-4 rounded-2xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-800';
@@ -989,34 +1179,56 @@
     function renderVocabTable() {
       document.getElementById('progVocabCount').textContent = APP.vocab.length;
       const tbody = document.getElementById('vocabTableBody');
-      if (!APP.vocab.length) { tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-xs text-muted">Belum ada kosakata tersimpan.</td></tr>'; return; }
-      tbody.innerHTML = APP.vocab.map(v => '<tr><td class="py-3 pr-4 font-bold">' + escapeHtml(v.word) + '</td><td class="py-3 pr-4">' + escapeHtml(v.meaning) + '</td><td class="py-3 pr-4 text-xs text-muted italic">' + escapeHtml(v.example) + '</td><td class="py-3"><button onclick="speakEnglish(\'' + v.word.replace(/'/g, "\\'") + '\')" class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-bold">🔊</button></td></tr>').join('');
+      if (!APP.vocab.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-xs text-muted">Belum ada kosakata tersimpan.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = APP.vocab.map((v) => {
+        const safeWord = encodeURIComponent(v.word || '');
+        return '<tr><td class="py-3 pr-4 font-bold">' + escapeHtml(v.word) + '</td>' +
+          '<td class="py-3 pr-4">' + escapeHtml(v.meaning) + '</td>' +
+          '<td class="py-3 pr-4 text-xs text-muted italic">' + escapeHtml(v.example) + '</td>' +
+          '<td class="py-3"><button onclick="speakEnglish(decodeURIComponent(\'' + safeWord + '\'))" class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-bold">🔊</button></td></tr>';
+      }).join('');
     }
 
     function handleSaveSettings(e) {
       e.preventDefault();
+      const gender = document.getElementById('setTutorGender').value;
       const payload = {
         name: document.getElementById('setName').value,
-        tutorGender: document.getElementById('setTutorGender').value,
-        tutorAvatarKey: document.getElementById('setTutorGender').value,
+        tutorGender: gender,
+        tutorAvatarKey: gender,
         dailyGoal: Number(document.getElementById('setDailyGoal').value),
         speechRate: Number(document.getElementById('setSpeechRate').value),
         theme: APP.profile.theme
       };
-      google.script.run.withSuccessHandler(profile => {
-        APP.profile = profile; syncProfileUI(); applyActiveTutorImages(); showToast('Pengaturan tersimpan!');
-      }).saveSettings(payload);
+      google.script.run
+        .withSuccessHandler((profile) => {
+          APP.profile = profile;
+          syncProfileUI();
+          applyActiveTutorImages();
+          showToast('Pengaturan tersimpan!');
+        })
+        .withFailureHandler((err) => showToast('Gagal menyimpan: ' + err.message))
+        .saveSettings(payload);
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.remove('hidden');
+      t.textContent = msg;
+      t.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
   </script>
 </body>
