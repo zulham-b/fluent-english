@@ -95,6 +95,16 @@
       70% { transform: scale(1.22); opacity: 0; }
       100% { transform: scale(1.25); opacity: 0; }
     }
+    .feedback-box {
+      background: #fffbeb;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #1e293b;
+    }
+    .vocab-box {
+      background: #ecfdf5;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #1e293b;
+    }
     [data-theme="midnight"] aside,
     [data-theme="midnight"] .lg\:hidden {
       background: rgba(15, 23, 42, 0.96) !important;
@@ -104,6 +114,17 @@
     [data-theme="midnight"] .text-slate-800 { color: #f8fafc !important; }
     [data-theme="midnight"] .text-slate-700,
     [data-theme="midnight"] .text-slate-600 { color: #cbd5e1 !important; }
+    [data-theme="midnight"] .feedback-box {
+      background: rgba(120, 53, 15, 0.32);
+      border-color: rgba(251, 191, 36, 0.38);
+      color: #fef3c7;
+    }
+    [data-theme="midnight"] .vocab-box {
+      background: rgba(6, 78, 59, 0.35);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #d1fae5;
+    }
+    [data-theme="midnight"] .vocab-word { color: #6ee7b7 !important; }
     [data-theme="midnight"] input,
     [data-theme="midnight"] select {
       background: #1e293b !important;
@@ -211,7 +232,7 @@
                     <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Popular</span>
                   </div>
                   <h4 class="font-extrabold text-base mt-4">Voice Conversation</h4>
-                  <p class="text-xs text-muted mt-1">Speak naturally with real-time AI voice partner</p>
+                  <p class="text-xs text-muted mt-1">Ngobrol santai dengan AI voice partner + koreksi otomatis</p>
                 </button>
                 <button onclick="switchTab('chat')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
@@ -219,7 +240,7 @@
                     <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Auto Correct</span>
                   </div>
                   <h4 class="font-extrabold text-base mt-4">Text Chat</h4>
-                  <p class="text-xs text-muted mt-1">Type &amp; chat with instant grammar &amp; vocab feedback</p>
+                  <p class="text-xs text-muted mt-1">Chat santai dengan koreksi bahasa Indonesia &amp; kosakata instan</p>
                 </button>
                 <button onclick="switchTab('lesson')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
@@ -309,7 +330,7 @@
               <div class="relative rounded-2xl overflow-hidden surface-subtle border border-orange-200/70">
                 <img id="imgHomeTutor" alt="AI Tutor Character" class="w-full h-56 object-cover object-top transition duration-300" />
                 <div class="absolute bottom-3 left-3 right-3 glass-card rounded-2xl p-3 shadow-md">
-                  <p id="tutorGreetingBubble" class="text-xs font-semibold leading-snug">"Hi! How are you today? Let's practice English together!"</p>
+                  <p id="tutorGreetingBubble" class="text-xs font-semibold leading-snug">"Hey! How's it going today? Ready to chat in English?"</p>
                 </div>
               </div>
               <div class="flex items-center justify-between mt-3">
@@ -350,7 +371,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
               <h2 class="text-xl font-extrabold">🎙️ Voice Conversation</h2>
-              <p class="text-xs text-muted">Bicara langsung dalam bahasa Inggris — AI Tutor akan merespons dengan suara &amp; koreksi.</p>
+              <p class="text-xs text-muted">Ngobrol santai dalam bahasa Inggris — AI otomatis menjelaskan koreksi pakai bahasa Indonesia jika ada kesalahan.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="voiceScenario" class="px-3 py-2 rounded-xl border text-xs font-semibold">
@@ -360,6 +381,7 @@
                 <option value="Travel & Hotel">Travel &amp; Hotel</option>
                 <option value="Free Topic">Free Topic</option>
               </select>
+              <button onclick="toggleIndoFeedbackVoice()" id="btnIndoVoice" class="px-3 py-2 rounded-xl surface-subtle border border-orange-200/70 text-xs font-bold">🇮🇩 Koreksi Suara: ON</button>
               <button onclick="toggleSpeechRate()" id="btnSpeechRate" class="px-3 py-2 rounded-xl surface-subtle border border-orange-200/70 text-xs font-bold">🔊 Speed: 1.0x</button>
             </div>
           </div>
@@ -383,11 +405,11 @@
               <div id="voiceTranscriptList" class="flex-1 p-4 overflow-y-auto space-y-3">
                 <div class="glass-card rounded-2xl p-3.5 max-w-[88%]">
                   <p class="text-xs font-bold text-orange-600 mb-1">AI Tutor</p>
-                  <p class="text-sm">Hi! How are you today? Tap the microphone and tell me about your day in English!</p>
+                  <p class="text-sm">Hey! How's your day going? Tap the mic and let's just chat casually in English — no worries if you make mistakes!</p>
                 </div>
               </div>
               <form onsubmit="handleVoiceManualSubmit(event)" class="p-3 glass-card border-t flex gap-2">
-                <input id="voiceManualInput" type="text" placeholder="Atau ketik kalimat bahasa Inggris di sini..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm focus:outline-none" />
+                <input id="voiceManualInput" type="text" placeholder="Atau ketik kalimat (Inggris / campur Indo) di sini..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm focus:outline-none" />
                 <button type="submit" class="px-4 py-2.5 rounded-xl cta-gradient text-white text-sm font-bold">Kirim</button>
               </form>
             </div>
@@ -403,7 +425,7 @@
               <img id="imgChatTutor" alt="Tutor" class="w-11 h-11 rounded-full object-cover object-top border-2 border-orange-300" />
               <div>
                 <h2 id="chatTutorHeader" class="font-extrabold text-sm">AI Tutor (Male)</h2>
-                <p class="text-xs text-emerald-600 font-semibold">● Online • Auto Grammar &amp; Vocab Coach</p>
+                <p class="text-xs text-emerald-600 font-semibold">● Online • Casual Chat &amp; Koreksi Bahasa Indonesia</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-1.5" id="scenarioChips">
@@ -416,19 +438,19 @@
           <div id="chatMessages" class="flex-1 p-5 overflow-y-auto space-y-4 surface-subtle">
             <div class="flex items-start gap-3 max-w-2xl">
               <div class="glass-card rounded-2xl rounded-tl-none p-4">
-                <p class="text-sm font-medium">Hi! Let's practice English together! What would you like to talk about today?</p>
-                <p class="text-xs text-muted mt-1.5 italic">Terjemahan: Hai! Ayo latihan bahasa Inggris bersama! Apa yang ingin kamu bicarakan hari ini?</p>
+                <p class="text-sm font-medium">Hey! What's up? Let's just hang out and chat in English — if anything sounds a bit off, I'll give you a quick tip in Indonesian!</p>
+                <p class="text-xs text-muted mt-1.5 italic">Terjemahan: Hai! Apa kabar? Yuk ngobrol santai pakai bahasa Inggris — kalau ada yang kurang pas, nanti aku kasih tips singkat pakai bahasa Indonesia!</p>
               </div>
             </div>
           </div>
           <div class="p-4 border-t border-orange-200/60 space-y-2.5">
             <div class="flex flex-wrap gap-1.5">
               <button onclick="fillChatPrompt('Hi! Today I feel excited to improve my English speaking.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">💡 "Today I feel excited..."</button>
-              <button onclick="fillChatPrompt('Can we practice ordering coffee in a natural way?')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">☕ "Practice ordering coffee"</button>
-              <button onclick="fillChatPrompt('Please ask me a common job interview question.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">💼 "Job interview question"</button>
+              <button onclick="fillChatPrompt('Yesterday I go to coffee shop and drink iced coffee very delicious.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">☕ Tes Koreksi Santai</button>
+              <button onclick="fillChatPrompt('Gimana cara bilang aku lagi sibuk banget hari ini dalam bahasa Inggris?')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">🇮🇩 Tanya Pakai Indo</button>
             </div>
             <form onsubmit="handleTextChatSubmit(event)" class="flex gap-2">
-              <input id="chatInput" type="text" required placeholder="Tulis pesan bahasa Inggris di sini..." class="flex-1 px-4 py-3 rounded-2xl border text-sm focus:outline-none" />
+              <input id="chatInput" type="text" required placeholder="Tulis pesan (bahasa Inggris atau tanya pakai bahasa Indonesia)..." class="flex-1 px-4 py-3 rounded-2xl border text-sm focus:outline-none" />
               <button id="btnChatSend" type="submit" class="px-5 py-3 rounded-2xl cta-gradient text-white font-bold text-sm shadow hover:opacity-95 transition">Send ➤</button>
             </form>
           </div>
@@ -602,7 +624,10 @@
       },
       characters: {}, resolvedImages: {}, vocab: [], lessons: [],
       chatScenario: 'Daily Conversation', chatHistory: [], voiceHistory: [],
-      lastTutorReply: "Hi! How are you today? Let's practice English together!",
+      lastTutorReply: "Hey! How's your day going? Ready to chat in English?",
+      lastTutorResponse: null,
+      speakIndoFeedback: true,
+      availableVoices: [],
       isRecording: false, recognition: null,
       quizIndex: 0, quizScore: 0, quizAnswered: false
     };
@@ -614,8 +639,22 @@
       { q: 'Meminta lawan bicara mengulang ucapannya dengan sopan:', options: ['What? Repeat again!', 'Speak louder please, I cannot listen.', 'Sorry, could you say that again, please?'], answer: 2, explain: '"Could you say that again, please?" sangat sopan.' }
     ];
 
+    function loadBrowserVoices() {
+      if (!('speechSynthesis' in window)) return;
+      APP.availableVoices = window.speechSynthesis.getVoices() || [];
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       const savedTheme = localStorage.getItem('fluent_theme') || 'orange';
+      const savedIndoVoice = localStorage.getItem('fluent_indo_voice');
+      if (savedIndoVoice !== null) APP.speakIndoFeedback = savedIndoVoice === '1';
+      updateIndoVoiceBtn();
+
+      loadBrowserVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = loadBrowserVoices;
+      }
+
       applyTheme(savedTheme, false);
       applyActiveTutorImages();
       renderQuiz();
@@ -764,8 +803,8 @@
       document.getElementById('voiceTutorName').textContent = label;
       document.getElementById('chatTutorHeader').textContent = label;
       document.getElementById('tutorGreetingBubble').textContent = isFemale
-        ? '"Great! Let\'s speak English! Ready to practice today?"'
-        : '"Hi! How are you today? Let\'s practice English together!"';
+        ? '"Hey there! Ready for a chill English chat today?"'
+        : '"Hey! How\'s it going today? Ready to chat in English?"';
     }
 
     function selectTutor(gender) {
@@ -855,24 +894,122 @@
       speakEnglish(APP.lastTutorReply);
     }
 
-    function speakEnglish(text) {
+    function pickVoice(langCode, gender) {
+      const voices = APP.availableVoices.length
+        ? APP.availableVoices
+        : (('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : []);
+      if (!voices || !voices.length) return null;
+
+      const prefix = langCode.toLowerCase().slice(0, 2);
+      const exactMatches = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(langCode.toLowerCase()));
+      const langMatches = exactMatches.length
+        ? exactMatches
+        : voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
+      if (!langMatches.length) return null;
+
+      const femaleHints = ['female', 'samantha', 'zira', 'aria', 'jenny', 'sara', 'karen', 'victoria', 'gadis', 'damayanti'];
+      const maleHints = ['male', 'david', 'guy', 'mark', 'alex', 'daniel', 'andrew', 'ardi', 'andika'];
+      const hints = gender === 'female' ? femaleHints : maleHints;
+
+      const genderMatch = langMatches.find((v) =>
+        hints.some((h) => (v.name || '').toLowerCase().includes(h))
+      );
+      return genderMatch || langMatches[0];
+    }
+
+    function speakText(text, langCode) {
       if (!('speechSynthesis' in window) || !text) return;
       window.speechSynthesis.cancel();
+      const lang = langCode || 'en-US';
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-US';
+      utter.lang = lang;
       utter.rate = Number(APP.profile.speechRate) || 1.0;
+      const chosen = pickVoice(lang, APP.profile.tutorGender);
+      if (chosen) utter.voice = chosen;
+
       utter.onstart = () => {
         document.getElementById('voicePulseRing').classList.remove('hidden');
-        document.getElementById('voiceStatus').textContent = 'AI Tutor sedang berbicara...';
+        document.getElementById('voiceStatus').textContent =
+          lang.startsWith('id') ? 'AI Tutor memberi koreksi (ID)...' : 'AI Tutor sedang berbicara...';
       };
       utter.onend = () => {
+        document.getElementById('voicePulseRing').classList.add('hidden');
+        document.getElementById('voiceStatus').textContent = 'Giliranmu! Tap to Speak.';
+      };
+      utter.onerror = () => {
         document.getElementById('voicePulseRing').classList.add('hidden');
         document.getElementById('voiceStatus').textContent = 'Giliranmu! Tap to Speak.';
       };
       window.speechSynthesis.speak(utter);
     }
 
-    function replayLastTutorReply() { speakEnglish(APP.lastTutorReply); }
+    function speakEnglish(text) {
+      speakText(text, 'en-US');
+    }
+
+    function speakTutorResponse(res) {
+      if (!('speechSynthesis' in window) || !res || !res.reply) return;
+      window.speechSynthesis.cancel();
+
+      const rate = Number(APP.profile.speechRate) || 1.0;
+      const queue = [{ text: res.reply, lang: 'en-US' }];
+
+      // Jika ada koreksi & fitur koreksi suara aktif, AI beralih santai ke bahasa Indonesia
+      const hasCorrection = res.feedbackIndo && !res.feedbackIndo.startsWith('Debug Gemini API:');
+      if (APP.speakIndoFeedback && hasCorrection) {
+        queue.push({ text: res.feedbackIndo, lang: 'id-ID' });
+        if (res.betterVersion) {
+          queue.push({ text: res.betterVersion, lang: 'en-US' });
+        }
+      }
+
+      let idx = 0;
+      function playNext() {
+        if (idx >= queue.length) {
+          document.getElementById('voicePulseRing').classList.add('hidden');
+          document.getElementById('voiceStatus').textContent = 'Giliranmu! Tap to Speak.';
+          return;
+        }
+        const item = queue[idx++];
+        const utter = new SpeechSynthesisUtterance(item.text);
+        utter.lang = item.lang;
+        utter.rate = rate;
+        const chosen = pickVoice(item.lang, APP.profile.tutorGender);
+        if (chosen) utter.voice = chosen;
+
+        utter.onstart = () => {
+          document.getElementById('voicePulseRing').classList.remove('hidden');
+          document.getElementById('voiceStatus').textContent =
+            item.lang === 'id-ID' ? 'AI Tutor menjelaskan koreksi (ID)...' : 'AI Tutor sedang berbicara...';
+        };
+        utter.onend = playNext;
+        utter.onerror = playNext;
+        window.speechSynthesis.speak(utter);
+      }
+
+      playNext();
+    }
+
+    function replayLastTutorReply() {
+      if (APP.lastTutorResponse) {
+        speakTutorResponse(APP.lastTutorResponse);
+      } else {
+        speakEnglish(APP.lastTutorReply);
+      }
+    }
+
+    function updateIndoVoiceBtn() {
+      const btn = document.getElementById('btnIndoVoice');
+      if (!btn) return;
+      btn.textContent = APP.speakIndoFeedback ? '🇮🇩 Koreksi Suara: ON' : '🇮🇩 Koreksi Suara: OFF';
+    }
+
+    function toggleIndoFeedbackVoice() {
+      APP.speakIndoFeedback = !APP.speakIndoFeedback;
+      localStorage.setItem('fluent_indo_voice', APP.speakIndoFeedback ? '1' : '0');
+      updateIndoVoiceBtn();
+      showToast(APP.speakIndoFeedback ? 'Koreksi suara bahasa Indonesia aktif' : 'Hanya suara balasan Inggris');
+    }
 
     function toggleSpeechRate() {
       const rates = [0.8, 1.0, 1.15];
@@ -996,10 +1133,11 @@
       google.script.run
         .withSuccessHandler((res) => {
           APP.lastTutorReply = res.reply;
+          APP.lastTutorResponse = res;
           APP.voiceHistory.push({ role: 'model', text: res.reply });
           if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
           renderTutorReplyBubble(wrap, res);
-          speakEnglish(res.reply);
+          speakTutorResponse(res);
         })
         .withFailureHandler((err) => {
           document.getElementById('voiceStatus').textContent = 'Gagal terhubung: ' + err.message;
@@ -1050,6 +1188,7 @@
           sendBtn.disabled = false;
           sendBtn.textContent = 'Send ➤';
           APP.lastTutorReply = res.reply;
+          APP.lastTutorResponse = res;
           APP.chatHistory.push({ role: 'model', text: res.reply });
           if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
           renderTutorReplyBubble(wrap, res);
@@ -1069,22 +1208,31 @@
     }
 
     function renderTutorReplyBubble(container, res) {
-      const vocabJson = res.vocab ? encodeURIComponent(JSON.stringify(res.vocab)) : '';
+      const vocabJson = res.vocab ? encodeAttr(JSON.stringify(res.vocab)) : '';
+      const safeBetter = encodeAttr(res.betterVersion || '');
+      const safeFeedback = encodeAttr(res.feedbackIndo || '');
       const feedbackHtml = (res.betterVersion || res.feedbackIndo)
-        ? '<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-slate-800 space-y-1">' +
-          (res.betterVersion ? '<p class="font-bold">✨ Lebih natural: "' + escapeHtml(res.betterVersion) + '"</p>' : '') +
-          '<p>' + escapeHtml(res.feedbackIndo || '') + '</p></div>'
+        ? '<div class="feedback-box mt-2.5 p-3 rounded-xl text-xs space-y-1.5">' +
+          (res.betterVersion
+            ? '<div class="flex items-start justify-between gap-2"><p class="font-bold">✨ Biar makin natural: "' + escapeHtml(res.betterVersion) + '"</p>' +
+              '<button onclick="speakEnglish(decodeURIComponent(\'' + safeBetter + '\'))" class="shrink-0 px-1.5 py-0.5 rounded-md bg-amber-200/60 text-[11px] font-bold" title="Dengar versi natural">🔊</button></div>'
+            : '') +
+          (res.feedbackIndo
+            ? '<div class="flex items-start justify-between gap-2"><p class="leading-relaxed">🇮🇩 ' + escapeHtml(res.feedbackIndo) + '</p>' +
+              '<button onclick="speakText(decodeURIComponent(\'' + safeFeedback + '\'), \'id-ID\')" class="shrink-0 px-1.5 py-0.5 rounded-md bg-amber-200/60 text-[11px] font-bold" title="Dengar koreksi bahasa Indonesia">🔊</button></div>'
+            : '') +
+          '</div>'
         : '';
       const vocabHtml = (res.vocab && res.vocab.word)
-        ? '<div class="mt-2 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-800">' +
-          '<div><span class="font-extrabold text-emerald-800">' + escapeHtml(res.vocab.word) + '</span> — ' + escapeHtml(res.vocab.meaning) + '</div>' +
+        ? '<div class="vocab-box mt-2 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl text-xs">' +
+          '<div><span class="vocab-word font-extrabold text-emerald-800">' + escapeHtml(res.vocab.word) + '</span> — ' + escapeHtml(res.vocab.meaning) + '</div>' +
           '<button onclick="saveVocabFromChip(\'' + vocabJson + '\', this)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">+ Simpan</button></div>'
         : '';
-      const safeReply = encodeURIComponent(res.reply || '');
+      const safeReply = encodeAttr(res.reply || '');
       container.insertAdjacentHTML('beforeend',
         '<div class="flex items-start gap-2.5 max-w-2xl"><div class="glass-card rounded-2xl rounded-tl-none p-4 w-full">' +
         '<div class="flex items-start justify-between gap-2"><p class="text-sm font-medium leading-relaxed">' + escapeHtml(res.reply) + '</p>' +
-        '<button onclick="speakEnglish(decodeURIComponent(\'' + safeReply + '\'))" class="shrink-0 p-1.5 rounded-lg surface-subtle text-xs">🔊</button></div>' +
+        '<button onclick="speakEnglish(decodeURIComponent(\'' + safeReply + '\'))" class="shrink-0 p-1.5 rounded-lg surface-subtle text-xs" title="Dengar balasan">🔊</button></div>' +
         '<p class="text-xs text-muted mt-1.5 italic">' + escapeHtml(res.translation || '') + '</p>' +
         feedbackHtml + vocabHtml + '</div></div>'
       );
@@ -1113,10 +1261,10 @@
     function renderLessons() {
       const wrap = document.getElementById('lessonList');
       wrap.innerHTML = APP.lessons.map((l) => {
-        const safePhrase = encodeURIComponent(l.phrase || '');
-        const safePrompt = encodeURIComponent(l.prompt || '');
-        const safeId = encodeURIComponent(l.id || '');
-        const safeTitle = encodeURIComponent(l.title || '');
+        const safePhrase = encodeAttr(l.phrase || '');
+        const safePrompt = encodeAttr(l.prompt || '');
+        const safeId = encodeAttr(l.id || '');
+        const safeTitle = encodeAttr(l.title || '');
         const badge = l.completed
           ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">✓ Selesai</span>'
           : '<span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">' + escapeHtml(l.level) + ' • ' + escapeHtml(l.duration) + '</span>';
@@ -1157,7 +1305,7 @@
       APP.quizAnswered = false;
       document.getElementById('quizScoreBadge').textContent = 'Score: ' + APP.quizScore;
       if (APP.quizIndex >= FUN_QUIZ.length) {
-        box.innerHTML = '<div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center text-slate-800 space-y-3">' +
+        box.innerHTML = '<div class="vocab-box p-6 rounded-2xl text-center space-y-3">' +
           '<p class="text-3xl">🏆</p><h3 class="font-extrabold text-lg">Mantap! Semua soal selesai!</h3>' +
           '<p class="text-sm">Skor: <b>' + APP.quizScore + ' / ' + FUN_QUIZ.length + '</b></p>' +
           '<button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl cta-gradient text-white text-xs font-bold">Main Lagi</button></div>';
@@ -1208,7 +1356,7 @@
         return;
       }
       tbody.innerHTML = APP.vocab.map((v) => {
-        const safeWord = encodeURIComponent(v.word || '');
+        const safeWord = encodeAttr(v.word || '');
         return '<tr><td class="py-3 pr-4 font-bold">' + escapeHtml(v.word) + '</td>' +
           '<td class="py-3 pr-4">' + escapeHtml(v.meaning) + '</td>' +
           '<td class="py-3 pr-4 text-xs text-muted italic">' + escapeHtml(v.example) + '</td>' +
@@ -1244,6 +1392,10 @@
       t.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function encodeAttr(str) {
+      return encodeURIComponent(String(str || '')).replace(/'/g, '%27');
     }
 
     function escapeHtml(str) {
