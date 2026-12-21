@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="orange">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluent English — AI English Learning Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root,
+    [data-theme="orange"] {
+      --bg-base: #fff7f0;
+      --bg-glow-1: rgba(249, 115, 22, 0.18);
+      --bg-glow-2: rgba(251, 191, 36, 0.22);
+      --accent-from: #f97316;
+      --accent-to: #ea580c;
+      --accent-solid: #ea580c;
+      --accent-soft: #fff7ed;
+      --accent-border: rgba(253, 186, 116, 0.55);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-subtle: rgba(255, 247, 237, 0.72);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+    [data-theme="ocean"] {
+      --bg-base: #f0f9ff;
+      --bg-glow-1: rgba(14, 165, 233, 0.18);
+      --bg-glow-2: rgba(45, 212, 191, 0.18);
+      --accent-from: #0284c7;
+      --accent-to: #0d9488;
+      --accent-solid: #0284c7;
+      --accent-soft: #f0f9ff;
+      --accent-border: rgba(125, 211, 252, 0.6);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-subtle: rgba(240, 249, 255, 0.78);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+    [data-theme="midnight"] {
+      --bg-base: #0b1120;
+      --bg-glow-1: rgba(249, 115, 22, 0.22);
+      --bg-glow-2: rgba(99, 102, 241, 0.22);
+      --accent-from: #f97316;
+      --accent-to: #6366f1;
+      --accent-solid: #f97316;
+      --accent-soft: rgba(30, 41, 59, 0.85);
+      --accent-border: rgba(148, 163, 184, 0.25);
+      --surface: rgba(15, 23, 42, 0.9);
+      --surface-subtle: rgba(30, 41, 59, 0.65);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      background: var(--bg-base);
+      color: var(--text-main);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    .modern-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 14%, var(--bg-glow-1), transparent 44%),
+        radial-gradient(circle at 88% 84%, var(--bg-glow-2), transparent 46%),
+        var(--bg-base);
+      transition: background 0.45s ease;
+    }
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.14);
+    }
+    .nav-active {
+      background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+      color: #ffffff !important;
+      box-shadow: 0 10px 20px -8px rgba(234, 88, 12, 0.45);
+    }
+    .hero-gradient {
+      background: linear-gradient(125deg, var(--accent-from) 0%, var(--accent-to) 100%);
+    }
+    .cta-gradient {
+      background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+    }
+    .surface-subtle {
+      background: var(--surface-subtle);
+    }
+    .text-muted { color: var(--text-muted); }
+    .pulse-ring {
+      animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.72; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    [data-theme="midnight"] aside,
+    [data-theme="midnight"] .lg\:hidden {
+      background: rgba(15, 23, 42, 0.96) !important;
+      border-color: rgba(148, 163, 184, 0.2) !important;
+    }
+    [data-theme="midnight"] .text-slate-900,
+    [data-theme="midnight"] .text-slate-800 { color: #f8fafc !important; }
+    [data-theme="midnight"] .text-slate-700,
+    [data-theme="midnight"] .text-slate-600 { color: #cbd5e1 !important; }
+    [data-theme="midnight"] input,
+    [data-theme="midnight"] select {
+      background: #1e293b !important;
+      color: #f8fafc !important;
+      border-color: #334155 !important;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(249, 115, 22, 0.45); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="modern-bg"></div>
+
+  <!-- Mobile Top Header -->
+  <div class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-orange-200/80 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl hero-gradient flex items-center justify-center text-white font-extrabold text-sm shadow">FE</div>
+      <span class="font-extrabold tracking-tight">Fluent English</span>
+    </div>
+    <button onclick="toggleSidebar()" class="p-2 rounded-xl surface-subtle border border-orange-200/60">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+
+  <div class="max-w-[1440px] mx-auto flex min-h-screen">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-white/95 backdrop-blur border-r border-orange-100 flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div>
+        <div class="flex items-center gap-3 px-2 mb-8">
+          <div class="w-10 h-10 rounded-2xl hero-gradient flex items-center justify-center text-white font-extrabold text-base shadow-md">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-lg leading-tight">Fluent English</h1>
+            <p class="text-[11px] font-bold text-orange-600 uppercase tracking-wider">AI Daily Coach</p>
+          </div>
+        </div>
+
+        <nav class="space-y-1.5" id="mainNav">
+          <button onclick="switchTab('home')" data-tab="home" class="nav-btn nav-active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>🏠</span> Home</button>
+          <button onclick="switchTab('voice')" data-tab="voice" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>🎙️</span> Voice Conversation</button>
+          <button onclick="switchTab('chat')" data-tab="chat" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>💬</span> Text Chat</button>
+          <button onclick="switchTab('lesson')" data-tab="lesson" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>📘</span> Daily Lesson</button>
+          <button onclick="switchTab('fun')" data-tab="fun" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>🎮</span> Fun Practice</button>
+          <button onclick="switchTab('progress')" data-tab="progress" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>📊</span> Progress</button>
+          <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>⚙️</span> Settings</button>
+        </nav>
+      </div>
+
+      <div class="rounded-2xl surface-subtle border border-orange-200/70 p-4">
+        <div class="flex items-center justify-between text-xs font-extrabold mb-2">
+          <span>KEEP LEARNING EVERYDAY</span>
+          <span id="sidebarGoalText" class="text-orange-600">3/10</span>
+        </div>
+        <div class="w-full h-2 bg-white/80 rounded-full overflow-hidden">
+          <div id="sidebarGoalBar" class="h-full cta-gradient rounded-full transition-all duration-500" style="width: 30%"></div>
+        </div>
+        <p class="text-[11px] text-muted mt-2 leading-relaxed">Your next masterpiece could be just around the corner.</p>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto">
+      <div id="loadingBanner" class="mb-4 px-4 py-2.5 rounded-xl surface-subtle border border-orange-200/80 text-xs font-semibold flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping"></span>
+        Menghubungkan ke Google Sheets &amp; memuat karakter AI Tutor...
+      </div>
+
+      <!-- HOME -->
+      <section id="tab-home" class="tab-view space-y-6">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-8 space-y-6">
+            <div class="hero-gradient rounded-3xl p-6 md:p-7 text-white relative overflow-hidden shadow-lg">
+              <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="max-w-lg">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur text-[11px] font-bold tracking-wide uppercase mb-3">
+                    ✨ Speak Confidently, Go Further!
+                  </span>
+                  <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">Hello, <span id="heroUserName">Zulham</span>!</h2>
+                  <p class="text-white/90 text-sm md:text-base mt-1.5">Let's practice English today and get better together!</p>
+                  <div class="flex flex-wrap gap-2.5 mt-5">
+                    <button onclick="switchTab('voice')" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-sm shadow hover:bg-orange-50 transition">🎙️ Start Speaking Now</button>
+                    <button onclick="switchTab('lesson')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/30 transition">📘 Today's Lesson</button>
+                  </div>
+                </div>
+                <div class="hidden sm:block shrink-0">
+                  <img id="imgHeroDuo" alt="Fluent English AI Tutor Duo" class="w-44 h-36 object-cover rounded-2xl border-2 border-white/50 shadow-xl bg-white/10" />
+                </div>
+              </div>
+              <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/15 blur-2xl"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-3.5">
+                <h3 class="text-lg font-extrabold">Choose Your Practice Mode</h3>
+                <button onclick="switchTab('lesson')" class="text-sm font-bold text-orange-600 hover:underline">See All →</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button onclick="switchTab('voice')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition group">
+                  <div class="flex items-start justify-between">
+                    <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">🎙️</div>
+                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Popular</span>
+                  </div>
+                  <h4 class="font-extrabold text-base mt-4">Voice Conversation</h4>
+                  <p class="text-xs text-muted mt-1">Speak naturally with real-time AI voice partner</p>
+                </button>
+                <button onclick="switchTab('chat')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition group">
+                  <div class="flex items-start justify-between">
+                    <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">💬</div>
+                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Auto Correct</span>
+                  </div>
+                  <h4 class="font-extrabold text-base mt-4">Text Chat</h4>
+                  <p class="text-xs text-muted mt-1">Type &amp; chat with instant grammar &amp; vocab feedback</p>
+                </button>
+                <button onclick="switchTab('lesson')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition group">
+                  <div class="flex items-start justify-between">
+                    <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">📘</div>
+                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Structured</span>
+                  </div>
+                  <h4 class="font-extrabold text-base mt-4">Daily Lesson</h4>
+                  <p class="text-xs text-muted mt-1">Learn step by step with practical daily phrases</p>
+                </button>
+                <button onclick="switchTab('fun')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition group">
+                  <div class="flex items-start justify-between">
+                    <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">🎮</div>
+                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">+XP Boost</span>
+                  </div>
+                  <h4 class="font-extrabold text-base mt-4">Fun Practice</h4>
+                  <p class="text-xs text-muted mt-1">Learn with games, quizzes &amp; natural phrasing challenges</p>
+                </button>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <h3 class="text-lg font-extrabold">Your Learning Progress</h3>
+                  <p class="text-xs text-muted">Tersinkronisasi otomatis ke Google Sheets</p>
+                </div>
+                <button onclick="switchTab('progress')" class="text-xs font-bold text-orange-600 hover:underline">Detail →</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-4 flex flex-col items-center justify-center">
+                  <div class="relative w-32 h-32">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                      <circle cx="60" cy="60" r="50" stroke="rgba(148,163,184,0.25)" stroke-width="11" fill="none" />
+                      <circle id="overallRing" cx="60" cy="60" r="50" stroke="url(#scoreGrad)" stroke-width="11" stroke-linecap="round" fill="none" stroke-dasharray="314" stroke-dashoffset="63" class="transition-all duration-700" />
+                      <defs>
+                        <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#ea580c" />
+                          <stop offset="100%" stop-color="#fbbf24" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span id="overallScoreText" class="text-2xl font-extrabold">80%</span>
+                      <span class="text-[11px] font-semibold text-muted">Overall Score</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="md:col-span-8 space-y-3.5">
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>🎧 Listening</span><span id="valListening" class="text-orange-600">82%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barListening" class="h-full bg-orange-500 rounded-full transition-all duration-500" style="width:82%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>🗣️ Speaking</span><span id="valSpeaking" class="text-rose-500">78%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barSpeaking" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width:78%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>📚 Vocabulary</span><span id="valVocabulary" class="text-emerald-500">76%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barVocabulary" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width:76%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>✍️ Grammar</span><span id="valGrammar" class="text-amber-500">74%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barGrammar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width:74%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xl:col-span-4 space-y-6">
+            <div class="glass-card rounded-3xl p-5 flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <h3 class="font-extrabold text-base">AI Tutor</h3>
+                  <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Online</span>
+                </div>
+                <span class="text-[11px] font-bold text-orange-500">Fluent English</span>
+              </div>
+              <div class="mb-3">
+                <p class="text-xs font-bold text-muted mb-2">Choose Your Tutor:</p>
+                <div class="grid grid-cols-2 gap-2 p-1 surface-subtle border border-orange-200/60 rounded-xl">
+                  <button id="btnTutorMale" onclick="selectTutor('male')" class="py-2 rounded-lg text-xs font-bold transition bg-white text-orange-600 shadow-sm">👨 Male</button>
+                  <button id="btnTutorFemale" onclick="selectTutor('female')" class="py-2 rounded-lg text-xs font-bold transition text-muted">👩 Female</button>
+                </div>
+              </div>
+              <div class="relative rounded-2xl overflow-hidden surface-subtle border border-orange-200/70">
+                <img id="imgHomeTutor" alt="AI Tutor Character" class="w-full h-56 object-cover object-top transition duration-300" />
+                <div class="absolute bottom-3 left-3 right-3 glass-card rounded-2xl p-3 shadow-md">
+                  <p id="tutorGreetingBubble" class="text-xs font-semibold leading-snug">"Hi! How are you today? Let's practice English together!"</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3">
+                <span class="text-[11px] font-semibold text-muted">Pilih Tampilan Karakter:</span>
+                <div class="flex gap-1.5" id="avatarThumbs"></div>
+              </div>
+              <button onclick="startQuickVoice()" class="mt-4 w-full py-3.5 rounded-2xl cta-gradient text-white font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
+                <span class="text-lg">🎙️</span> Tap to speak
+              </button>
+            </div>
+
+            <div class="glass-card rounded-3xl p-5 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-muted uppercase tracking-wider">Your Streak</p>
+                <div class="flex items-baseline gap-1.5 mt-1">
+                  <span id="streakDays" class="text-3xl font-extrabold">12</span>
+                  <span class="text-sm font-bold">Days</span>
+                </div>
+                <p class="text-xs font-semibold text-orange-500 mt-0.5">Keep going! 🔥</p>
+              </div>
+              <div class="w-14 h-14 rounded-2xl cta-gradient flex items-center justify-center text-3xl shadow-md">🔥</div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-5 border-l-4 border-l-orange-500">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="text-base">💡</span>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Today's Tip</h4>
+              </div>
+              <p id="todayTipText" class="text-sm font-medium leading-relaxed">Don't be afraid to make mistakes. That's how you learn!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VOICE -->
+      <section id="tab-voice" class="tab-view hidden space-y-5">
+        <div class="glass-card rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-xl font-extrabold">🎙️ Voice Conversation</h2>
+              <p class="text-xs text-muted">Bicara langsung dalam bahasa Inggris — AI Tutor akan merespons dengan suara &amp; koreksi.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="voiceScenario" class="px-3 py-2 rounded-xl border text-xs font-semibold">
+                <option value="Daily Small Talk">Daily Small Talk</option>
+                <option value="Coffee Shop Order">Coffee Shop Order</option>
+                <option value="Job Interview">Job Interview</option>
+                <option value="Travel & Hotel">Travel &amp; Hotel</option>
+                <option value="Free Topic">Free Topic</option>
+              </select>
+              <button onclick="toggleSpeechRate()" id="btnSpeechRate" class="px-3 py-2 rounded-xl surface-subtle border border-orange-200/70 text-xs font-bold">🔊 Speed: 1.0x</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 flex flex-col items-center text-center p-6 rounded-3xl surface-subtle border border-orange-200/70">
+              <div class="relative mb-4">
+                <div id="voicePulseRing" class="hidden absolute -inset-3 rounded-full bg-orange-400/40 pulse-ring"></div>
+                <img id="imgVoiceTutor" alt="Voice Tutor" class="relative w-44 h-44 rounded-full object-cover object-top border-4 border-white shadow-xl" />
+              </div>
+              <h3 id="voiceTutorName" class="font-extrabold text-lg">AI Tutor (Male)</h3>
+              <p id="voiceStatus" class="text-xs font-semibold text-orange-600 mt-1">Siap mendengarkan suaramu</p>
+              <div class="mt-6 flex items-center gap-3">
+                <button id="btnMicRecord" onclick="toggleVoiceRecognition()" class="px-6 py-3.5 rounded-2xl cta-gradient text-white font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center gap-2">
+                  <span>🎙️</span> <span id="micBtnLabel">Tap to Speak</span>
+                </button>
+                <button onclick="replayLastTutorReply()" class="p-3.5 rounded-2xl glass-card" title="Putar ulang suara tutor">🔊</button>
+              </div>
+              <p id="micWarning" class="hidden text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-3"></p>
+            </div>
+            <div class="lg:col-span-7 flex flex-col h-[430px] rounded-3xl border border-orange-200/70 surface-subtle overflow-hidden">
+              <div id="voiceTranscriptList" class="flex-1 p-4 overflow-y-auto space-y-3">
+                <div class="glass-card rounded-2xl p-3.5 max-w-[88%]">
+                  <p class="text-xs font-bold text-orange-600 mb-1">AI Tutor</p>
+                  <p class="text-sm">Hi! How are you today? Tap the microphone and tell me about your day in English!</p>
+                </div>
+              </div>
+              <form onsubmit="handleVoiceManualSubmit(event)" class="p-3 glass-card border-t flex gap-2">
+                <input id="voiceManualInput" type="text" placeholder="Atau ketik kalimat bahasa Inggris di sini..." class="flex-1 px-4 py-2.5 rounded-xl border text-sm focus:outline-none" />
+                <button type="submit" class="px-4 py-2.5 rounded-xl cta-gradient text-white text-sm font-bold">Kirim</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section id="tab-chat" class="tab-view hidden">
+        <div class="glass-card rounded-3xl overflow-hidden flex flex-col h-[78vh] min-h-[540px]">
+          <div class="px-5 py-4 border-b border-orange-200/60 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img id="imgChatTutor" alt="Tutor" class="w-11 h-11 rounded-full object-cover object-top border-2 border-orange-300" />
+              <div>
+                <h2 id="chatTutorHeader" class="font-extrabold text-sm">AI Tutor (Male)</h2>
+                <p class="text-xs text-emerald-600 font-semibold">● Online • Auto Grammar &amp; Vocab Coach</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="scenarioChips">
+              <button onclick="setChatScenario('Daily Conversation', this)" class="sc-chip px-3 py-1.5 rounded-full text-xs font-bold cta-gradient text-white">Daily Talk</button>
+              <button onclick="setChatScenario('Coffee Shop', this)" class="sc-chip px-3 py-1.5 rounded-full text-xs font-bold surface-subtle">Coffee Shop</button>
+              <button onclick="setChatScenario('Job Interview', this)" class="sc-chip px-3 py-1.5 rounded-full text-xs font-bold surface-subtle">Interview</button>
+              <button onclick="setChatScenario('Business Meeting', this)" class="sc-chip px-3 py-1.5 rounded-full text-xs font-bold surface-subtle">Work</button>
+            </div>
+          </div>
+          <div id="chatMessages" class="flex-1 p-5 overflow-y-auto space-y-4 surface-subtle">
+            <div class="flex items-start gap-3 max-w-2xl">
+              <div class="glass-card rounded-2xl rounded-tl-none p-4">
+                <p class="text-sm font-medium">Hi! Let's practice English together! What would you like to talk about today?</p>
+                <p class="text-xs text-muted mt-1.5 italic">Terjemahan: Hai! Ayo latihan bahasa Inggris bersama! Apa yang ingin kamu bicarakan hari ini?</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 border-t border-orange-200/60 space-y-2.5">
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="fillChatPrompt('Hi! Today I feel excited to improve my English speaking.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">💡 "Today I feel excited..."</button>
+              <button onclick="fillChatPrompt('Can we practice ordering coffee in a natural way?')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">☕ "Practice ordering coffee"</button>
+              <button onclick="fillChatPrompt('Please ask me a common job interview question.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">💼 "Job interview question"</button>
+            </div>
+            <form onsubmit="handleTextChatSubmit(event)" class="flex gap-2">
+              <input id="chatInput" type="text" required placeholder="Tulis pesan bahasa Inggris di sini..." class="flex-1 px-4 py-3 rounded-2xl border text-sm focus:outline-none" />
+              <button id="btnChatSend" type="submit" class="px-5 py-3 rounded-2xl cta-gradient text-white font-bold text-sm shadow hover:opacity-95 transition">Send ➤</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- LESSON -->
+      <section id="tab-lesson" class="tab-view hidden space-y-5">
+        <div>
+          <h2 class="text-xl font-extrabold">📘 Daily Lesson</h2>
+          <p class="text-xs text-muted">Pelajari frasa natural langkah demi langkah, dengarkan pengucapannya, lalu selesaikan tantangan.</p>
+        </div>
+        <div id="lessonList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- FUN -->
+      <section id="tab-fun" class="tab-view hidden space-y-5">
+        <div class="glass-card rounded-3xl p-6 max-w-3xl">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-xl font-extrabold">🎮 Fun Practice — Natural English Quiz</h2>
+              <p class="text-xs text-muted">Pilih kalimat bahasa Inggris yang paling natural dipakai sehari-hari.</p>
+            </div>
+            <span id="quizScoreBadge" class="px-3.5 py-1.5 rounded-full surface-subtle text-xs font-extrabold">Score: 0</span>
+          </div>
+          <div id="quizContainer" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="tab-progress" class="tab-view hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">OVERALL SCORE</p><p id="progOverall" class="text-3xl font-extrabold text-orange-600 mt-1">80%</p></div>
+          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">STREAK</p><p id="progStreak" class="text-3xl font-extrabold text-amber-500 mt-1">12 Days</p></div>
+          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">KOSAKATA TERSIMPAN</p><p id="progVocabCount" class="text-3xl font-extrabold text-emerald-500 mt-1">0</p></div>
+          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">DATABASE SHEETS</p><a id="sheetLinkBtn" href="#" target="_blank" class="inline-block mt-2 text-xs font-bold text-orange-600 hover:underline">Buka Google Sheets ↗</a></div>
+        </div>
+        <div class="glass-card rounded-3xl p-6">
+          <h3 class="text-lg font-extrabold mb-4">📚 Vocabulary Bank Saya</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead><tr class="border-b border-orange-200/60 text-xs uppercase text-muted"><th class="py-2.5 pr-4">Frasa / Kata</th><th class="py-2.5 pr-4">Arti</th><th class="py-2.5 pr-4">Contoh Kalimat</th><th class="py-2.5">Audio</th></tr></thead>
+              <tbody id="vocabTableBody" class="divide-y divide-orange-100/50"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="tab-settings" class="tab-view hidden space-y-5">
+        <div class="glass-card rounded-3xl p-6 max-w-2xl space-y-5">
+          <div>
+            <h2 class="text-xl font-extrabold">⚙️ Settings</h2>
+            <p class="text-xs text-muted">Sesuaikan profil belajar, tema latar belakang, AI Tutor, dan kecepatan suara.</p>
+          </div>
+          <div id="apiKeyStatusBox" class="p-4 rounded-2xl text-xs font-semibold"></div>
+          <form onsubmit="handleSaveSettings(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Nama Pengguna</label>
+              <input id="setName" type="text" class="w-full px-4 py-2.5 rounded-xl border text-sm" value="Zulham" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Tema &amp; Background Modern</label>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" onclick="applyTheme('orange', true)" data-theme-btn="orange" class="theme-btn py-2.5 px-3 rounded-xl border text-xs font-bold">🧡 Warm Orange</button>
+                <button type="button" onclick="applyTheme('ocean', true)" data-theme-btn="ocean" class="theme-btn py-2.5 px-3 rounded-xl border text-xs font-bold">🌊 Ocean Breeze</button>
+                <button type="button" onclick="applyTheme('midnight', true)" data-theme-btn="midnight" class="theme-btn py-2.5 px-3 rounded-xl border text-xs font-bold">🌙 Midnight</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">Default AI Tutor</label>
+                <select id="setTutorGender" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                  <option value="male">Male Tutor</option>
+                  <option value="female">Female Tutor</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">Target Percakapan Harian</label>
+                <input id="setDailyGoal" type="number" min="3" max="50" class="w-full px-4 py-2.5 rounded-xl border text-sm" value="10" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Kecepatan Suara AI Tutor</label>
+              <select id="setSpeechRate" class="w-full px-4 py-2.5 rounded-xl border text-sm">
+                <option value="0.8">0.8x (Lambat — Cocok untuk Pemula)</option>
+                <option value="1">1.0x (Normal — Natural)</option>
+                <option value="1.15">1.15x (Cepat — Tantangan Mahir)</option>
+              </select>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-2xl cta-gradient text-white font-bold text-sm shadow hover:opacity-95 transition">💾 Simpan Pengaturan</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
+
+  <script>
+    const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRAuF6gq_rBTVSjkDxAhagszcil6dWrgW/exec';
+
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      function createRunner(onSuccess, onFailure) {
+        return new Proxy({}, {
+          get(_, prop) {
+            if (prop === 'withSuccessHandler') return (fn) => createRunner(fn, onFailure);
+            if (prop === 'withFailureHandler') return (fn) => createRunner(onSuccess, fn);
+            return (payload) => {
+              fetch(APPS_SCRIPT_API_URL, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: prop, payload: payload })
+              })
+              .then(async (r) => {
+                const txt = await r.text();
+                try { return JSON.parse(txt); }
+                catch (_) { throw new Error('Respons Apps Script bukan JSON. Cek deployment Web app (Execute as: Me, Who has access: Anyone).'); }
+              })
+              .then(res => {
+                if (res.ok === false || res.error) throw new Error(res.error || 'Gagal memproses permintaan.');
+                if (onSuccess) onSuccess(res.data);
+              })
+              .catch(err => { if (onFailure) onFailure(err); });
+            };
+          }
+        });
+      }
+      window.google = { script: { run: createRunner(null, null) } };
+    }
+
+    const APP = {
+      profile: {
+        name: 'Zulham', tutorGender: 'male', tutorAvatarKey: 'male', streak: 12,
+        progress: { overall: 80, listening: 82, speaking: 78, vocabulary: 76, grammar: 74 },
+        dailyGoal: 10, todayTurns: 3, speechRate: 1.0, theme: 'orange'
+      },
+      characters: {}, resolvedImages: {}, vocab: [], lessons: [],
+      chatScenario: 'Daily Conversation', chatHistory: [], voiceHistory: [],
+      lastTutorReply: "Hi! How are you today? Let's practice English together!",
+      isRecording: false, recognition: null, quizIndex: 0, quizScore: 0
+    };
+
+    const FUN_QUIZ = [
+      { q: 'Kamu ingin memesan kopi dengan sopan di kafe. Mana yang paling natural?', options: ['Give me one coffee now.', 'Could I get an iced latte, please?', 'I want you make coffee for me.'], answer: 1, explain: '"Could I get..., please?" paling natural dan sopan.' },
+      { q: 'Temanmu stres karena deadline. Respons empatik yang natural:', options: ['That sounds really tough. Hang in there!', 'You are very stress, don\'t stress.', 'Deadline is your problem, good luck.'], answer: 0, explain: '"Hang in there!" artinya tetap semangat bertahan.' },
+      { q: 'Kamu belum sempat balas pesan rekan kerja. Kalimat profesional:', options: ['Sorry I forgot you.', 'Thanks for your patience! Let me get back to you right away.', 'Why you send many messages?'], answer: 1, explain: '"Thanks for your patience!" terdengar ramah dan profesional.' },
+      { q: 'Meminta lawan bicara mengulang ucapannya dengan sopan:', options: ['What? Repeat again!', 'Speak louder please, I cannot listen.', 'Sorry, could you say that again, please?'], answer: 2, explain: '"Could you say that again, please?" sangat sopan.' }
+    ];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('fluent_theme') || 'orange';
+      applyTheme(savedTheme, false);
+      renderQuiz();
+
+      if (!APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC')) {
+        google.script.run
+          .withSuccessHandler(onDashboardLoaded)
+          .withFailureHandler(err => {
+            const banner = document.getElementById('loadingBanner');
+            banner.className = 'mb-4 px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold';
+            banner.textContent = 'Gagal memuat data: ' + err.message;
+          })
+          .getDashboardData();
+      } else {
+        document.getElementById('loadingBanner').textContent = 'Isi APPS_SCRIPT_API_URL dengan URL /exec dari akun Gmail pribadi kamu.';
+      }
+    });
+
+    function applyTheme(themeName, syncServer) {
+      const valid = ['orange', 'ocean', 'midnight'].includes(themeName) ? themeName : 'orange';
+      APP.profile.theme = valid;
+      document.documentElement.setAttribute('data-theme', valid);
+      localStorage.setItem('fluent_theme', valid);
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        if (btn.dataset.themeBtn === valid) {
+          btn.className = 'theme-btn py-2.5 px-3 rounded-xl border-2 border-orange-500 cta-gradient text-white text-xs font-bold';
+        } else {
+          btn.className = 'theme-btn py-2.5 px-3 rounded-xl border border-orange-200/70 surface-subtle text-xs font-bold';
+        }
+      });
+
+      if (syncServer && !APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC')) {
+        google.script.run.saveSettings({ theme: valid });
+      }
+    }
+
+    function onDashboardLoaded(data) {
+      document.getElementById('loadingBanner').classList.add('hidden');
+      APP.profile = data.profile;
+      APP.characters = data.characters || {};
+      APP.vocab = data.vocab || [];
+      APP.lessons = data.lessons || [];
+      if (data.profile && data.profile.theme) applyTheme(data.profile.theme, false);
+
+      document.getElementById('todayTipText').textContent = data.tip;
+      if (data.sheetUrl) document.getElementById('sheetLinkBtn').href = data.sheetUrl;
+
+      const apiBox = document.getElementById('apiKeyStatusBox');
+      if (data.hasApiKey) {
+        apiBox.className = 'p-4 rounded-2xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+        apiBox.textContent = '✅ Gemini API Aktif — AI Tutor terhubung ke Gemini 2.5 Flash.';
+      } else {
+        apiBox.className = 'p-4 rounded-2xl text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800';
+        apiBox.textContent = 'ℹ️ Mode Demo Aktif — Tambahkan GEMINI_API_KEY di Script Properties Apps Script pribadi agar AI Tutor dinamis.';
+      }
+
+      syncProfileUI();
+      setupCharacterImages();
+      renderLessons();
+      renderVocabTable();
+    }
+
+    function setupCharacterImages() {
+      const keys = Object.keys(APP.characters);
+      const thumbsWrap = document.getElementById('avatarThumbs');
+      thumbsWrap.innerHTML = '';
+
+      keys.forEach(key => {
+        const item = APP.characters[key];
+        APP.resolvedImages[key] = item.url;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.avatarKey = key;
+        btn.onclick = () => switchAvatarKey(key);
+        btn.className = 'avatar-thumb w-9 h-9 rounded-xl overflow-hidden border-2 border-orange-200 hover:border-orange-500 transition';
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.className = 'w-full h-full object-cover object-top';
+        img.onerror = () => loadBase64Fallback(key, item.id, img);
+        btn.appendChild(img);
+        thumbsWrap.appendChild(btn);
+      });
+
+      const duoEl = document.getElementById('imgHeroDuo');
+      if (APP.characters.duo) {
+        duoEl.src = APP.characters.duo.url;
+        duoEl.onerror = () => loadBase64Fallback('duo', APP.characters.duo.id, duoEl);
+      }
+      applyActiveTutorImages();
+    }
+
+    function loadBase64Fallback(key, fileId, imgEl) {
+      if (imgEl.dataset.fallbackTried) return;
+      imgEl.dataset.fallbackTried = '1';
+      google.script.run
+        .withSuccessHandler(dataUri => {
+          if (dataUri) {
+            APP.resolvedImages[key] = dataUri;
+            imgEl.src = dataUri;
+            applyActiveTutorImages();
+          }
+        })
+        .getCharacterImageBase64(fileId);
+    }
+
+    function applyActiveTutorImages() {
+      const key = APP.profile.tutorAvatarKey || APP.profile.tutorGender || 'male';
+      const src = APP.resolvedImages[key] || (APP.characters[key] && APP.characters[key].url) || '';
+      ['imgHomeTutor', 'imgVoiceTutor', 'imgChatTutor'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && src) {
+          el.src = src;
+          el.onerror = () => { if (APP.characters[key]) loadBase64Fallback(key, APP.characters[key].id, el); };
+        }
+      });
+
+      const isFemale = APP.profile.tutorGender === 'female';
+      const label = isFemale ? 'AI Tutor (Female)' : 'AI Tutor (Male)';
+      document.getElementById('voiceTutorName').textContent = label;
+      document.getElementById('chatTutorHeader').textContent = label;
+      document.getElementById('tutorGreetingBubble').textContent = isFemale
+        ? '"Great! Let\'s speak English! Ready to practice today?"'
+        : '"Hi! How are you today? Let\'s practice English together!"';
+    }
+
+    function selectTutor(gender) {
+      APP.profile.tutorGender = gender;
+      APP.profile.tutorAvatarKey = gender;
+      selectTutorVisualOnly(gender);
+      applyActiveTutorImages();
+      if (!APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC')) {
+        google.script.run.saveSettings({ tutorGender: gender, tutorAvatarKey: gender });
+      }
+    }
+
+    function switchAvatarKey(key) {
+      APP.profile.tutorAvatarKey = key;
+      if (key === 'male' || key === 'female') { APP.profile.tutorGender = key; selectTutorVisualOnly(key); }
+      applyActiveTutorImages();
+      if (!APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC')) {
+        google.script.run.saveSettings({ tutorGender: APP.profile.tutorGender, tutorAvatarKey: key });
+      }
+      showToast('Karakter AI Tutor diperbarui!');
+    }
+
+    function syncProfileUI() {
+      const p = APP.profile;
+      const pr = p.progress;
+      document.getElementById('heroUserName').textContent = p.name;
+      document.getElementById('streakDays').textContent = p.streak;
+      document.getElementById('progStreak').textContent = p.streak + ' Days';
+      document.getElementById('progOverall').textContent = pr.overall + '%';
+      document.getElementById('overallScoreText').textContent = pr.overall + '%';
+      document.getElementById('overallRing').style.strokeDashoffset = 314 - (314 * pr.overall) / 100;
+
+      document.getElementById('valListening').textContent = pr.listening + '%';
+      document.getElementById('barListening').style.width = pr.listening + '%';
+      document.getElementById('valSpeaking').textContent = pr.speaking + '%';
+      document.getElementById('barSpeaking').style.width = pr.speaking + '%';
+      document.getElementById('valVocabulary').textContent = pr.vocabulary + '%';
+      document.getElementById('barVocabulary').style.width = pr.vocabulary + '%';
+      document.getElementById('valGrammar').textContent = pr.grammar + '%';
+      document.getElementById('barGrammar').style.width = pr.grammar + '%';
+
+      const pct = Math.min(100, Math.round((p.todayTurns / p.dailyGoal) * 100));
+      document.getElementById('sidebarGoalText').textContent = p.todayTurns + '/' + p.dailyGoal;
+      document.getElementById('sidebarGoalBar').style.width = pct + '%';
+
+      document.getElementById('setName').value = p.name;
+      document.getElementById('setTutorGender').value = p.tutorGender;
+      document.getElementById('setDailyGoal').value = p.dailyGoal;
+      document.getElementById('setSpeechRate').value = String(p.speechRate || 1);
+      document.getElementById('btnSpeechRate').textContent = '🔊 Speed: ' + (p.speechRate || 1) + 'x';
+      selectTutorVisualOnly(p.tutorGender);
+    }
+
+    function selectTutorVisualOnly(gender) {
+      const m = document.getElementById('btnTutorMale');
+      const f = document.getElementById('btnTutorFemale');
+      if (gender === 'female') {
+        f.className = 'py-2 rounded-lg text-xs font-bold transition bg-white text-orange-600 shadow-sm';
+        m.className = 'py-2 rounded-lg text-xs font-bold transition text-muted';
+      } else {
+        m.className = 'py-2 rounded-lg text-xs font-bold transition bg-white text-orange-600 shadow-sm';
+        f.className = 'py-2 rounded-lg text-xs font-bold transition text-muted';
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+      const el = document.getElementById('tab-' + tabName);
+      if (el) el.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('nav-active', btn.dataset.tab === tabName);
+      });
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) toggleSidebar();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden');
+    }
+
+    function startQuickVoice() { switchTab('voice'); speakEnglish(APP.lastTutorReply); }
+
+    function speakEnglish(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = Number(APP.profile.speechRate) || 1.0;
+      utter.onstart = () => {
+        document.getElementById('voicePulseRing').classList.remove('hidden');
+        document.getElementById('voiceStatus').textContent = 'AI Tutor sedang berbicara...';
+      };
+      utter.onend = () => {
+        document.getElementById('voicePulseRing').classList.add('hidden');
+        document.getElementById('voiceStatus').textContent = 'Giliranmu! Tap to Speak.';
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function replayLastTutorReply() { speakEnglish(APP.lastTutorReply); }
+
+    function toggleSpeechRate() {
+      const rates = [0.8, 1.0, 1.15];
+      APP.profile.speechRate = rates[(rates.indexOf(Number(APP.profile.speechRate)) + 1) % rates.length];
+      document.getElementById('btnSpeechRate').textContent = '🔊 Speed: ' + APP.profile.speechRate + 'x';
+      showToast('Kecepatan suara: ' + APP.profile.speechRate + 'x');
+    }
+
+    function toggleVoiceRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const warn = document.getElementById('micWarning');
+      if (!SpeechRec) {
+        warn.classList.remove('hidden');
+        warn.textContent = 'Gunakan Google Chrome (Android/Desktop) atau Safari iOS terbaru untuk mikrofon.';
+        return;
+      }
+      if (APP.isRecording && APP.recognition) { APP.recognition.stop(); return; }
+      const rec = new SpeechRec();
+      rec.lang = 'en-US';
+      rec.interimResults = false;
+      APP.recognition = rec;
+      rec.onstart = () => {
+        APP.isRecording = true; warn.classList.add('hidden');
+        document.getElementById('voicePulseRing').classList.remove('hidden');
+        document.getElementById('voiceStatus').textContent = 'Mendengarkan...';
+        document.getElementById('micBtnLabel').textContent = 'Stop Listening';
+      };
+      rec.onresult = (ev) => sendVoiceMessage(ev.results[0][0].transcript);
+      rec.onerror = (ev) => { warn.classList.remove('hidden'); warn.textContent = 'Akses mikrofon: ' + ev.error; };
+      rec.onend = () => {
+        APP.isRecording = false;
+        document.getElementById('voicePulseRing').classList.add('hidden');
+        document.getElementById('micBtnLabel').textContent = 'Tap to Speak';
+      };
+      rec.start();
+    }
+
+    function handleVoiceManualSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('voiceManualInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      sendVoiceMessage(text);
+    }
+
+    function sendVoiceMessage(text) {
+      const wrap = document.getElementById('voiceTranscriptList');
+      wrap.insertAdjacentHTML('beforeend', '<div class="flex justify-end"><div class="cta-gradient text-white rounded-2xl p-3.5 max-w-[85%] text-sm shadow-sm">' + escapeHtml(text) + '</div></div>');
+      wrap.scrollTop = wrap.scrollHeight;
+      document.getElementById('voiceStatus').textContent = 'AI Tutor sedang berpikir...';
+      APP.voiceHistory.push({ role: 'user', text });
+
+      google.script.run
+        .withSuccessHandler(res => {
+          APP.lastTutorReply = res.reply;
+          APP.voiceHistory.push({ role: 'model', text: res.reply });
+          if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
+          renderTutorReplyBubble(wrap, res);
+          speakEnglish(res.reply);
+        })
+        .withFailureHandler(err => {
+          document.getElementById('voiceStatus').textContent = 'Gagal terhubung: ' + err.message;
+          showToast('Error: ' + err.message);
+        })
+        .chatWithTutor({ message: text, mode: 'Voice Conversation', scenario: document.getElementById('voiceScenario').value, tutorGender: APP.profile.tutorGender, history: APP.voiceHistory });
+    }
+
+    function setChatScenario(scenario, btn) {
+      APP.chatScenario = scenario;
+      document.querySelectorAll('.sc-chip').forEach(b => b.className = 'sc-chip px-3 py-1.5 rounded-full text-xs font-bold surface-subtle');
+      btn.className = 'sc-chip px-3 py-1.5 rounded-full text-xs font-bold cta-gradient text-white';
+    }
+
+    function fillChatPrompt(txt) { const el = document.getElementById('chatInput'); el.value = txt; el.focus(); }
+
+    function handleTextChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      const wrap = document.getElementById('chatMessages');
+      wrap.insertAdjacentHTML('beforeend', '<div class="flex justify-end"><div class="cta-gradient text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-xl text-sm shadow-sm">' + escapeHtml(text) + '</div></div>');
+      wrap.scrollTop = wrap.scrollHeight;
+      const sendBtn = document.getElementById('btnChatSend');
+      sendBtn.disabled = true; sendBtn.textContent = '...';
+      APP.chatHistory.push({ role: 'user', text });
+
+      google.script.run
+        .withSuccessHandler(res => {
+          sendBtn.disabled = false; sendBtn.textContent = 'Send ➤';
+          APP.lastTutorReply = res.reply;
+          APP.chatHistory.push({ role: 'model', text: res.reply });
+          if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
+          renderTutorReplyBubble(wrap, res);
+        })
+        .withFailureHandler(err => {
+          sendBtn.disabled = false; sendBtn.textContent = 'Send ➤';
+          showToast('Error: ' + err.message);
+        })
+        .chatWithTutor({ message: text, mode: 'Text Chat', scenario: APP.chatScenario, tutorGender: APP.profile.tutorGender, history: APP.chatHistory });
+    }
+
+    function renderTutorReplyBubble(container, res) {
+      const vocabJson = res.vocab ? encodeURIComponent(JSON.stringify(res.vocab)) : '';
+      const feedbackHtml = (res.betterVersion || res.feedbackIndo)
+        ? '<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-slate-800 space-y-1">' + (res.betterVersion ? '<p class="font-bold">✨ Lebih natural: "' + escapeHtml(res.betterVersion) + '"</p>' : '') + '<p>' + escapeHtml(res.feedbackIndo || '') + '</p></div>'
+        : '';
+      const vocabHtml = (res.vocab && res.vocab.word)
+        ? '<div class="mt-2 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-800"><div><span class="font-extrabold text-emerald-800">' + escapeHtml(res.vocab.word) + '</span> — ' + escapeHtml(res.vocab.meaning) + '</div><button onclick="saveVocabFromChip(\'' + vocabJson + '\', this)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">+ Simpan</button></div>'
+        : '';
+      const safeReply = encodeURIComponent(res.reply || '');
+      container.insertAdjacentHTML('beforeend',
+        '<div class="flex items-start gap-2.5 max-w-2xl"><div class="glass-card rounded-2xl rounded-tl-none p-4 w-full"><div class="flex items-start justify-between gap-2"><p class="text-sm font-medium leading-relaxed">' + escapeHtml(res.reply) + '</p><button onclick="speakEnglish(decodeURIComponent(\'' + safeReply + '\'))" class="shrink-0 p-1.5 rounded-lg surface-subtle text-xs">🔊</button></div><p class="text-xs text-muted mt-1.5 italic">' + escapeHtml(res.translation || '') + '</p>' + feedbackHtml + vocabHtml + '</div></div>'
+      );
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function saveVocabFromChip(encoded, btn) {
+      const item = JSON.parse(decodeURIComponent(encoded));
+      item.tutor = APP.profile.tutorGender === 'female' ? 'AI Tutor (Female)' : 'AI Tutor (Male)';
+      btn.disabled = true; btn.textContent = 'Tersimpan ✓';
+      google.script.run.withSuccessHandler(list => { APP.vocab = list; renderVocabTable(); showToast('Kosakata tersimpan!'); }).saveVocabulary(item);
+    }
+
+    function renderLessons() {
+      const wrap = document.getElementById('lessonList');
+      wrap.innerHTML = APP.lessons.map(l => {
+        const badge = l.completed
+          ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">✓ Selesai</span>'
+          : '<span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">' + escapeHtml(l.level) + ' • ' + escapeHtml(l.duration) + '</span>';
+        return '<div class="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4"><div><div class="flex items-center justify-between mb-2">' + badge + '</div><h3 class="font-extrabold text-base">' + escapeHtml(l.title) + '</h3><div class="mt-3 p-3.5 rounded-2xl surface-subtle border border-orange-200/60"><div class="flex items-center justify-between gap-2"><p class="text-sm font-bold">"' + escapeHtml(l.phrase) + '"</p><button onclick="speakEnglish(\'' + l.phrase.replace(/'/g, "\\'") + '\')" class="px-2.5 py-1 rounded-lg glass-card text-xs font-bold">🔊 Dengar</button></div><p class="text-xs text-muted mt-1">' + escapeHtml(l.meaning) + '</p></div><p class="text-xs text-muted mt-2.5">💡 ' + escapeHtml(l.tip) + '</p></div><div class="flex gap-2"><button onclick="practiceLessonInChat(\'' + l.prompt.replace(/'/g, "\\'") + '\')" class="flex-1 py-2.5 rounded-xl surface-subtle text-xs font-bold">Latih di Chat</button><button onclick="markLessonDone(\'' + l.id + '\', \'' + l.title.replace(/'/g, "\\'") + '\')" class="flex-1 py-2.5 rounded-xl cta-gradient text-white text-xs font-bold">Tandai Selesai (+XP)</button></div></div>';
+      }).join('');
+    }
+
+    function practiceLessonInChat(promptText) { switchTab('chat'); fillChatPrompt(promptText); }
+
+    function markLessonDone(id, title) {
+      google.script.run.withSuccessHandler(res => {
+        APP.lessons = APP.lessons.map(l => l.id === id ? { ...l, completed: true } : l);
+        if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
+        renderLessons(); showToast('Daily Lesson selesai! 🎉');
+      }).completeActivity({ type: 'lesson', id, title, score: 100, skill: 'listening' });
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById('quizContainer');
+      document.getElementById('quizScoreBadge').textContent = 'Score: ' + APP.quizScore;
+      if (APP.quizIndex >= FUN_QUIZ.length) {
+        box.innerHTML = '<div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center text-slate-800 space-y-3"><p class="text-3xl">🏆</p><h3 class="font-extrabold text-lg">Mantap! Semua soal selesai!</h3><p class="text-sm">Skor: <b>' + APP.quizScore + ' / ' + FUN_QUIZ.length + '</b></p><button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl cta-gradient text-white text-xs font-bold">Main Lagi</button></div>';
+        return;
+      }
+      const q = FUN_QUIZ[APP.quizIndex];
+      box.innerHTML = '<p class="text-xs font-bold text-orange-600 uppercase">Pertanyaan ' + (APP.quizIndex + 1) + ' dari ' + FUN_QUIZ.length + '</p><h3 class="text-base font-extrabold">' + escapeHtml(q.q) + '</h3><div class="space-y-2.5">' + q.options.map((opt, idx) => '<button onclick="answerQuiz(' + idx + ')" class="w-full text-left p-4 rounded-2xl glass-card text-sm font-semibold transition">' + escapeHtml(opt) + '</button>').join('') + '</div><div id="quizFeedback" class="hidden p-4 rounded-2xl text-xs font-semibold"></div>';
+    }
+
+    function answerQuiz(idx) {
+      const q = FUN_QUIZ[APP.quizIndex];
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden');
+      if (idx === q.answer) {
+        APP.quizScore += 1;
+        fb.className = 'p-4 rounded-2xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+        fb.innerHTML = '✅ Benar! ' + escapeHtml(q.explain) + ' <button onclick="nextQuiz()" class="ml-2 underline font-extrabold">Lanjut →</button>';
+        if (!APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC')) {
+          google.script.run.withSuccessHandler(res => { if (res.profile) { APP.profile = res.profile; syncProfileUI(); } }).completeActivity({ type: 'game', skill: 'grammar', score: 100 });
+        }
+      } else {
+        fb.className = 'p-4 rounded-2xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-800';
+        fb.innerHTML = '❌ Kurang tepat. ' + escapeHtml(q.explain) + ' <button onclick="nextQuiz()" class="ml-2 underline font-extrabold">Lanjut →</button>';
+      }
+      document.getElementById('quizScoreBadge').textContent = 'Score: ' + APP.quizScore;
+    }
+
+    function nextQuiz() { APP.quizIndex += 1; renderQuiz(); }
+    function resetQuiz() { APP.quizIndex = 0; APP.quizScore = 0; renderQuiz(); }
+
+    function renderVocabTable() {
+      document.getElementById('progVocabCount').textContent = APP.vocab.length;
+      const tbody = document.getElementById('vocabTableBody');
+      if (!APP.vocab.length) { tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-xs text-muted">Belum ada kosakata tersimpan.</td></tr>'; return; }
+      tbody.innerHTML = APP.vocab.map(v => '<tr><td class="py-3 pr-4 font-bold">' + escapeHtml(v.word) + '</td><td class="py-3 pr-4">' + escapeHtml(v.meaning) + '</td><td class="py-3 pr-4 text-xs text-muted italic">' + escapeHtml(v.example) + '</td><td class="py-3"><button onclick="speakEnglish(\'' + v.word.replace(/'/g, "\\'") + '\')" class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-bold">🔊</button></td></tr>').join('');
+    }
+
+    function handleSaveSettings(e) {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('setName').value,
+        tutorGender: document.getElementById('setTutorGender').value,
+        tutorAvatarKey: document.getElementById('setTutorGender').value,
+        dailyGoal: Number(document.getElementById('setDailyGoal').value),
+        speechRate: Number(document.getElementById('setSpeechRate').value),
+        theme: APP.profile.theme
+      };
+      google.script.run.withSuccessHandler(profile => {
+        APP.profile = profile; syncProfileUI(); applyActiveTutorImages(); showToast('Pengaturan tersimpan!');
+      }).saveSettings(payload);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
