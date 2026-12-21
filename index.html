@@ -529,8 +529,8 @@
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
 
   <script>
-    // Ganti URL ini jika kamu membuat "New deployment" di Google Apps Script.
     const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRaUf6gq_rBTVSjkDxAhagszciI6dWrgW/exec';
+
     function hasValidApiUrl() {
       return typeof APPS_SCRIPT_API_URL === 'string' &&
         APPS_SCRIPT_API_URL.startsWith('https://script.google.com/macros/s/') &&
@@ -603,7 +603,7 @@
       characters: {}, resolvedImages: {}, vocab: [], lessons: [],
       chatScenario: 'Daily Conversation', chatHistory: [], voiceHistory: [],
       lastTutorReply: "Hi! How are you today? Let's practice English together!",
-      isRecording: false, recognition: null, lastTranscript: '', lastTranscriptAt: 0,
+      isRecording: false, recognition: null,
       quizIndex: 0, quizScore: 0, quizAnswered: false
     };
 
@@ -905,8 +905,13 @@
       rec.maxAlternatives = 1;
       APP.recognition = rec;
 
+      let sessionTranscript = '';
+      let hasSent = false;
+
       rec.onstart = () => {
         APP.isRecording = true;
+        sessionTranscript = '';
+        hasSent = false;
         warn.classList.add('hidden');
         document.getElementById('voicePulseRing').classList.remove('hidden');
         document.getElementById('voiceStatus').textContent = 'Mendengarkan... silakan bicara bahasa Inggris';
@@ -914,13 +919,26 @@
       };
 
       rec.onresult = (ev) => {
-        const transcript = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript || '').trim();
-        const now = Date.now();
-        if (!transcript) return;
-        if (transcript.toLowerCase() === APP.lastTranscript.toLowerCase() && now - APP.lastTranscriptAt < 1800) return;
-        APP.lastTranscript = transcript;
-        APP.lastTranscriptAt = now;
-        sendVoiceMessage(transcript);
+        const parts = [];
+        for (let i = 0; i < ev.results.length; i++) {
+          const piece = (ev.results[i] && ev.results[i][0] && ev.results[i][0].transcript || '').trim();
+          if (!piece) continue;
+          const prev = parts.length ? parts[parts.length - 1] : '';
+          if (prev && piece.toLowerCase().startsWith(prev.toLowerCase())) {
+            parts[parts.length - 1] = piece;
+          } else if (!prev || !prev.toLowerCase().startsWith(piece.toLowerCase())) {
+            parts.push(piece);
+          }
+        }
+        const combined = parts.join(' ').trim();
+        if (combined) {
+          if (sessionTranscript && combined.toLowerCase().startsWith(sessionTranscript.toLowerCase())) {
+            sessionTranscript = combined;
+          } else if (!sessionTranscript || !sessionTranscript.toLowerCase().startsWith(combined.toLowerCase())) {
+            sessionTranscript = combined;
+          }
+          document.getElementById('voiceStatus').textContent = 'Mendengar: "' + sessionTranscript + '"';
+        }
       };
 
       rec.onerror = (ev) => {
@@ -938,6 +956,13 @@
         APP.isRecording = false;
         document.getElementById('voicePulseRing').classList.add('hidden');
         document.getElementById('micBtnLabel').textContent = 'Tap to Speak';
+        const finalText = sessionTranscript.trim();
+        if (finalText && !hasSent) {
+          hasSent = true;
+          sendVoiceMessage(finalText);
+        } else if (!finalText && warn.classList.contains('hidden')) {
+          document.getElementById('voiceStatus').textContent = 'Siap mendengarkan suaramu';
+        }
       };
 
       try {
