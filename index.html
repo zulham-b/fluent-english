@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fluent English — AI English Learning Dashboard</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
   <style>
     :root,
     [data-theme="orange"] {
@@ -105,6 +105,11 @@
       border: 1px solid rgba(52, 211, 153, 0.5);
       color: #1e293b;
     }
+    .eval-box {
+      background: #eff6ff;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #1e3a8a;
+    }
     [data-theme="midnight"] aside,
     [data-theme="midnight"] .lg\:hidden {
       background: rgba(15, 23, 42, 0.96) !important;
@@ -123,6 +128,11 @@
       background: rgba(6, 78, 59, 0.35);
       border-color: rgba(52, 211, 153, 0.35);
       color: #d1fae5;
+    }
+    [data-theme="midnight"] .eval-box {
+      background: rgba(30, 58, 138, 0.35);
+      border-color: rgba(96, 165, 250, 0.35);
+      color: #dbeafe;
     }
     [data-theme="midnight"] .vocab-word { color: #6ee7b7 !important; }
     [data-theme="midnight"] input,
@@ -154,13 +164,13 @@
     <!-- SIDEBAR -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-white/95 backdrop-blur border-r border-orange-100 flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
       <div>
-        <div class="flex items-center gap-3 px-2 mb-8">
+        <div class="flex items-center gap-3 px-2 mb-6">
           <div class="w-10 h-10 rounded-2xl hero-gradient flex items-center justify-center text-white font-extrabold text-base shadow-md">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
           </div>
           <div>
             <h1 class="font-extrabold text-lg leading-tight">Fluent English</h1>
-            <p class="text-[11px] font-bold text-orange-600 uppercase tracking-wider">AI Daily Coach</p>
+            <p id="sidebarLevelTag" class="text-[11px] font-bold text-orange-600 uppercase tracking-wider">Level A1 • 0 XP</p>
           </div>
         </div>
 
@@ -170,20 +180,20 @@
           <button onclick="switchTab('chat')" data-tab="chat" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>💬</span> Text Chat</button>
           <button onclick="switchTab('lesson')" data-tab="lesson" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>📘</span> Daily Lesson</button>
           <button onclick="switchTab('fun')" data-tab="fun" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>🎮</span> Fun Practice</button>
-          <button onclick="switchTab('progress')" data-tab="progress" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>📊</span> Progress</button>
+          <button onclick="switchTab('progress')" data-tab="progress" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>📊</span> Progress &amp; Level</button>
           <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold hover:bg-orange-50/80 transition"><span>⚙️</span> Settings</button>
         </nav>
       </div>
 
       <div class="rounded-2xl surface-subtle border border-orange-200/70 p-4">
         <div class="flex items-center justify-between text-xs font-extrabold mb-2">
-          <span>KEEP LEARNING EVERYDAY</span>
+          <span>TARGET HARIAN</span>
           <span id="sidebarGoalText" class="text-orange-600">0/10</span>
         </div>
         <div class="w-full h-2 bg-white/80 rounded-full overflow-hidden">
           <div id="sidebarGoalBar" class="h-full cta-gradient rounded-full transition-all duration-500" style="width: 0%"></div>
         </div>
-        <p class="text-[11px] text-muted mt-2 leading-relaxed">Your next masterpiece could be just around the corner.</p>
+        <p id="sidebarNextLevelHint" class="text-[11px] text-muted mt-2 leading-relaxed">Menuju Level A2 (Dasar)</p>
       </div>
     </aside>
 
@@ -193,7 +203,7 @@
     <main class="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto">
       <div id="loadingBanner" class="mb-4 px-4 py-2.5 rounded-xl surface-subtle border border-orange-200/80 text-xs font-semibold flex items-center gap-2">
         <span class="inline-block w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping"></span>
-        Menghubungkan ke Google Sheets &amp; memuat karakter AI Tutor...
+        Menghubungkan ke Google Sheets &amp; memuat level kemampuanmu...
       </div>
 
       <!-- HOME -->
@@ -203,14 +213,19 @@
             <div class="hero-gradient rounded-3xl p-6 md:p-7 text-white relative overflow-hidden shadow-lg">
               <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
                 <div class="max-w-lg">
-                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur text-[11px] font-bold tracking-wide uppercase mb-3">
-                    ✨ Speak Confidently, Go Further!
-                  </span>
+                  <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span id="heroLevelBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-orange-700 text-[11px] font-extrabold tracking-wide uppercase shadow-sm">
+                      🏆 Level A1 — Pemula
+                    </span>
+                    <span id="heroXpBadge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/20 backdrop-blur text-[11px] font-bold">
+                      0 XP
+                    </span>
+                  </div>
                   <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">Hello, <span id="heroUserName">Zulham</span>!</h2>
-                  <p class="text-white/90 text-sm md:text-base mt-1.5">Let's practice English today and get better together!</p>
+                  <p id="heroLevelDesc" class="text-white/90 text-sm md:text-base mt-1.5">Let's practice English today and level up to C1 Mahir together!</p>
                   <div class="flex flex-wrap gap-2.5 mt-5">
                     <button onclick="switchTab('voice')" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 font-extrabold text-sm shadow hover:bg-orange-50 transition">🎙️ Start Speaking Now</button>
-                    <button onclick="switchTab('lesson')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/30 transition">📘 Today's Lesson</button>
+                    <button onclick="switchTab('progress')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/30 transition">📊 Lihat Roadmap Level</button>
                   </div>
                 </div>
                 <div class="hidden sm:block shrink-0">
@@ -229,52 +244,65 @@
                 <button onclick="switchTab('voice')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
                     <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">🎙️</div>
-                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Popular</span>
+                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">AI Nilai +XP</span>
                   </div>
                   <h4 class="font-extrabold text-base mt-4">Voice Conversation</h4>
-                  <p class="text-xs text-muted mt-1">Ngobrol santai dengan AI voice partner + koreksi otomatis</p>
+                  <p class="text-xs text-muted mt-1">Ngobrol santai + penilaian kemampuan otomatis &amp; koreksi Indo</p>
                 </button>
                 <button onclick="switchTab('chat')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
                     <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">💬</div>
-                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Auto Correct</span>
+                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Auto Assess</span>
                   </div>
                   <h4 class="font-extrabold text-base mt-4">Text Chat</h4>
-                  <p class="text-xs text-muted mt-1">Chat santai dengan koreksi bahasa Indonesia &amp; kosakata instan</p>
+                  <p class="text-xs text-muted mt-1">Chat santai dengan skor grammar, kosakata &amp; koreksi Indonesia</p>
                 </button>
                 <button onclick="switchTab('lesson')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
                     <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">📘</div>
-                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Structured</span>
+                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">+15 XP</span>
                   </div>
                   <h4 class="font-extrabold text-base mt-4">Daily Lesson</h4>
-                  <p class="text-xs text-muted mt-1">Learn step by step with practical daily phrases</p>
+                  <p class="text-xs text-muted mt-1">Frasa natural bertingkat dari level A1 sampai C1 Mahir</p>
                 </button>
                 <button onclick="switchTab('fun')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
                     <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">🎮</div>
-                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">+XP Boost</span>
+                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">+10 XP</span>
                   </div>
                   <h4 class="font-extrabold text-base mt-4">Fun Practice</h4>
-                  <p class="text-xs text-muted mt-1">Learn with games, quizzes &amp; natural phrasing challenges</p>
+                  <p class="text-xs text-muted mt-1">Kuis kalimat natural sehari-hari untuk mengasah insting bahasa</p>
                 </button>
               </div>
             </div>
 
-            <div class="glass-card rounded-3xl p-6">
-              <div class="flex items-center justify-between mb-5">
+            <div class="glass-card rounded-3xl p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 class="text-lg font-extrabold">Your Learning Progress</h3>
-                  <p class="text-xs text-muted">Tersinkronisasi otomatis ke Google Sheets</p>
+                  <h3 class="text-lg font-extrabold">Your Skill Assessment &amp; Level</h3>
+                  <p class="text-xs text-muted">Dinilai otomatis oleh Gemini &amp; tersimpan di Google Sheets</p>
                 </div>
-                <button onclick="switchTab('progress')" class="text-xs font-bold text-orange-600 hover:underline">Detail →</button>
+                <button onclick="switchTab('progress')" class="text-xs font-bold text-orange-600 hover:underline">Roadmap &amp; Riwayat →</button>
               </div>
+
+              <!-- Level Progress Strip -->
+              <div class="p-4 rounded-2xl surface-subtle border border-orange-200/70 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                  <span id="homeLevelTitle" class="text-orange-600">Level A1 — Pemula (Beginner)</span>
+                  <span id="homeLevelRequirement" class="text-muted">Butuh 100 XP &amp; skor ≥ 48% untuk A2</span>
+                </div>
+                <div class="w-full h-2.5 bg-white/80 rounded-full overflow-hidden">
+                  <div id="homeLevelBar" class="h-full cta-gradient rounded-full transition-all duration-700" style="width: 0%"></div>
+                </div>
+                <p id="homeLastEvalNote" class="text-[11px] text-muted">Mulai ngobrol di Voice atau Text Chat untuk mendapatkan penilaian kemampuan aslimu!</p>
+              </div>
+
               <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 <div class="md:col-span-4 flex flex-col items-center justify-center">
                   <div class="relative w-32 h-32">
                     <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
                       <circle cx="60" cy="60" r="50" stroke="rgba(148,163,184,0.25)" stroke-width="11" fill="none" />
-                      <circle id="overallRing" cx="60" cy="60" r="50" stroke="url(#scoreGrad)" stroke-width="11" stroke-linecap="round" fill="none" stroke-dasharray="314" stroke-dashoffset="90" class="transition-all duration-700" />
+                      <circle id="overallRing" cx="60" cy="60" r="50" stroke="url(#scoreGrad)" stroke-width="11" stroke-linecap="round" fill="none" stroke-dasharray="314" stroke-dashoffset="170" class="transition-all duration-700" />
                       <defs>
                         <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                           <stop offset="0%" stop-color="#ea580c" />
@@ -283,27 +311,27 @@
                       </defs>
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center">
-                      <span id="overallScoreText" class="text-2xl font-extrabold">71%</span>
-                      <span class="text-[11px] font-semibold text-muted">Overall Score</span>
+                      <span id="overallScoreText" class="text-2xl font-extrabold">45%</span>
+                      <span class="text-[11px] font-semibold text-muted">Proficiency</span>
                     </div>
                   </div>
                 </div>
                 <div class="md:col-span-8 space-y-3.5">
                   <div>
-                    <div class="flex justify-between text-xs font-bold mb-1"><span>🎧 Listening</span><span id="valListening" class="text-orange-600">75%</span></div>
-                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barListening" class="h-full bg-orange-500 rounded-full transition-all duration-500" style="width:75%"></div></div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>🎧 Listening</span><span id="valListening" class="text-orange-600">45%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barListening" class="h-full bg-orange-500 rounded-full transition-all duration-500" style="width:45%"></div></div>
                   </div>
                   <div>
-                    <div class="flex justify-between text-xs font-bold mb-1"><span>🗣️ Speaking</span><span id="valSpeaking" class="text-rose-500">72%</span></div>
-                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barSpeaking" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width:72%"></div></div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>🗣️ Speaking</span><span id="valSpeaking" class="text-rose-500">45%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barSpeaking" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width:45%"></div></div>
                   </div>
                   <div>
-                    <div class="flex justify-between text-xs font-bold mb-1"><span>📚 Vocabulary</span><span id="valVocabulary" class="text-emerald-500">70%</span></div>
-                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barVocabulary" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width:70%"></div></div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>📚 Vocabulary</span><span id="valVocabulary" class="text-emerald-500">45%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barVocabulary" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width:45%"></div></div>
                   </div>
                   <div>
-                    <div class="flex justify-between text-xs font-bold mb-1"><span>✍️ Grammar</span><span id="valGrammar" class="text-amber-500">68%</span></div>
-                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barGrammar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width:68%"></div></div>
+                    <div class="flex justify-between text-xs font-bold mb-1"><span>✍️ Grammar</span><span id="valGrammar" class="text-amber-500">45%</span></div>
+                    <div class="w-full h-2.5 surface-subtle rounded-full overflow-hidden"><div id="barGrammar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width:45%"></div></div>
                   </div>
                 </div>
               </div>
@@ -318,7 +346,7 @@
                   <h3 class="font-extrabold text-base">AI Tutor</h3>
                   <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Online</span>
                 </div>
-                <span class="text-[11px] font-bold text-orange-500">Fluent English</span>
+                <span class="text-[11px] font-bold text-orange-500">Adaptive CEFR</span>
               </div>
               <div class="mb-3">
                 <p class="text-xs font-bold text-muted mb-2">Choose Your Tutor:</p>
@@ -371,14 +399,16 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
               <h2 class="text-xl font-extrabold">🎙️ Voice Conversation</h2>
-              <p class="text-xs text-muted">Ngobrol santai dalam bahasa Inggris — AI otomatis menjelaskan koreksi pakai bahasa Indonesia jika ada kesalahan.</p>
+              <p class="text-xs text-muted">Ngobrol santai — AI menilai kemampuanmu, memberi +XP, dan menjelaskan koreksi pakai bahasa Indonesia.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <span id="voiceLevelPill" class="px-3 py-2 rounded-xl cta-gradient text-white text-xs font-extrabold">Level A1</span>
               <select id="voiceScenario" class="px-3 py-2 rounded-xl border text-xs font-semibold">
                 <option value="Daily Small Talk">Daily Small Talk</option>
                 <option value="Coffee Shop Order">Coffee Shop Order</option>
                 <option value="Job Interview">Job Interview</option>
                 <option value="Travel & Hotel">Travel &amp; Hotel</option>
+                <option value="Level Challenge (Debate & Opinion)">🎯 Tantangan Level (Opini)</option>
                 <option value="Free Topic">Free Topic</option>
               </select>
               <button onclick="toggleIndoFeedbackVoice()" id="btnIndoVoice" class="px-3 py-2 rounded-xl surface-subtle border border-orange-200/70 text-xs font-bold">🇮🇩 Koreksi Suara: ON</button>
@@ -405,7 +435,7 @@
               <div id="voiceTranscriptList" class="flex-1 p-4 overflow-y-auto space-y-3">
                 <div class="glass-card rounded-2xl p-3.5 max-w-[88%]">
                   <p class="text-xs font-bold text-orange-600 mb-1">AI Tutor</p>
-                  <p class="text-sm">Hey! How's your day going? Tap the mic and let's just chat casually in English — no worries if you make mistakes!</p>
+                  <p class="text-sm">Hey! How's your day going? Tap the mic and let's just chat casually in English — every reply earns XP and updates your level!</p>
                 </div>
               </div>
               <form onsubmit="handleVoiceManualSubmit(event)" class="p-3 glass-card border-t flex gap-2">
@@ -425,27 +455,27 @@
               <img id="imgChatTutor" alt="Tutor" class="w-11 h-11 rounded-full object-cover object-top border-2 border-orange-300" />
               <div>
                 <h2 id="chatTutorHeader" class="font-extrabold text-sm">AI Tutor (Male)</h2>
-                <p class="text-xs text-emerald-600 font-semibold">● Online • Casual Chat &amp; Koreksi Bahasa Indonesia</p>
+                <p id="chatLevelSub" class="text-xs text-emerald-600 font-semibold">● Online • Level A1 • Auto Penilaian &amp; Koreksi Indo</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-1.5" id="scenarioChips">
               <button onclick="setChatScenario('Daily Conversation', this)" class="sc-chip px-3 py-1.5 rounded-full text-xs font-bold cta-gradient text-white">Daily Talk</button>
               <button onclick="setChatScenario('Coffee Shop', this)" class="sc-chip px-3 py-1.5 rounded-full text-xs font-bold surface-subtle">Coffee Shop</button>
               <button onclick="setChatScenario('Job Interview', this)" class="sc-chip px-3 py-1.5 rounded-full text-xs font-bold surface-subtle">Interview</button>
-              <button onclick="setChatScenario('Business Meeting', this)" class="sc-chip px-3 py-1.5 rounded-full text-xs font-bold surface-subtle">Work</button>
+              <button onclick="setChatScenario('Level Challenge', this)" class="sc-chip px-3 py-1.5 rounded-full text-xs font-bold surface-subtle">🎯 Tantangan</button>
             </div>
           </div>
           <div id="chatMessages" class="flex-1 p-5 overflow-y-auto space-y-4 surface-subtle">
             <div class="flex items-start gap-3 max-w-2xl">
               <div class="glass-card rounded-2xl rounded-tl-none p-4">
-                <p class="text-sm font-medium">Hey! What's up? Let's just hang out and chat in English — if anything sounds a bit off, I'll give you a quick tip in Indonesian!</p>
-                <p class="text-xs text-muted mt-1.5 italic">Terjemahan: Hai! Apa kabar? Yuk ngobrol santai pakai bahasa Inggris — kalau ada yang kurang pas, nanti aku kasih tips singkat pakai bahasa Indonesia!</p>
+                <p class="text-sm font-medium">Hey! What's up? Let's chat casually in English — I'll score your phrasing, give you XP, and share quick tips in Indonesian whenever needed!</p>
+                <p class="text-xs text-muted mt-1.5 italic">Terjemahan: Hai! Apa kabar? Yuk ngobrol santai pakai bahasa Inggris — aku bakal nilai kalimatmu, kasih XP, dan beri tips singkat pakai bahasa Indonesia kalau diperlukan!</p>
               </div>
             </div>
           </div>
           <div class="p-4 border-t border-orange-200/60 space-y-2.5">
             <div class="flex flex-wrap gap-1.5">
-              <button onclick="fillChatPrompt('Hi! Today I feel excited to improve my English speaking.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">💡 "Today I feel excited..."</button>
+              <button onclick="fillChatPrompt('Hi! Today I feel really excited to level up my English speaking skills.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">💡 "Today I feel excited..."</button>
               <button onclick="fillChatPrompt('Yesterday I go to coffee shop and drink iced coffee very delicious.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">☕ Tes Koreksi Santai</button>
               <button onclick="fillChatPrompt('Gimana cara bilang aku lagi sibuk banget hari ini dalam bahasa Inggris?')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">🇮🇩 Tanya Pakai Indo</button>
             </div>
@@ -461,7 +491,7 @@
       <section id="tab-lesson" class="tab-view hidden space-y-5">
         <div>
           <h2 class="text-xl font-extrabold">📘 Daily Lesson</h2>
-          <p class="text-xs text-muted">Pelajari frasa natural langkah demi langkah, dengarkan pengucapannya, lalu selesaikan tantangan.</p>
+          <p class="text-xs text-muted">Pelajari frasa natural bertingkat (A1–C1), dengarkan pengucapannya, lalu selesaikan tantangan (+15 XP).</p>
         </div>
         <div id="lessonList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
@@ -472,7 +502,7 @@
           <div class="flex items-center justify-between mb-4">
             <div>
               <h2 class="text-xl font-extrabold">🎮 Fun Practice — Natural English Quiz</h2>
-              <p class="text-xs text-muted">Pilih kalimat bahasa Inggris yang paling natural dipakai sehari-hari.</p>
+              <p class="text-xs text-muted">Pilih kalimat bahasa Inggris yang paling natural dipakai sehari-hari (+10 XP per jawaban benar).</p>
             </div>
             <span id="quizScoreBadge" class="px-3.5 py-1.5 rounded-full surface-subtle text-xs font-extrabold">Score: 0</span>
           </div>
@@ -480,14 +510,69 @@
         </div>
       </section>
 
-      <!-- PROGRESS -->
+      <!-- PROGRESS & LEVEL -->
       <section id="tab-progress" class="tab-view hidden space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">OVERALL SCORE</p><p id="progOverall" class="text-3xl font-extrabold text-orange-600 mt-1">71%</p></div>
-          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">STREAK</p><p id="progStreak" class="text-3xl font-extrabold text-amber-500 mt-1">1 Days</p></div>
-          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">KOSAKATA TERSIMPAN</p><p id="progVocabCount" class="text-3xl font-extrabold text-emerald-500 mt-1">0</p></div>
-          <div class="glass-card rounded-2xl p-5"><p class="text-xs font-bold text-muted">DATABASE SHEETS</p><a id="sheetLinkBtn" href="#" target="_blank" rel="noopener" class="inline-block mt-2 text-xs font-bold text-orange-600 hover:underline">Buka Google Sheets ↗</a></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-bold text-muted">LEVEL SAAT INI</p>
+            <p id="progLevelCode" class="text-2xl font-extrabold text-orange-600 mt-1">A1 • Pemula</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-bold text-muted">TOTAL XP</p>
+            <p id="progXp" class="text-2xl font-extrabold text-indigo-600 mt-1">0 XP</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-bold text-muted">PROFICIENCY SCORE</p>
+            <p id="progOverall" class="text-2xl font-extrabold text-emerald-600 mt-1">45%</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-bold text-muted">STREAK &amp; VOCAB</p>
+            <p class="text-2xl font-extrabold text-amber-500 mt-1"><span id="progStreak">1d</span> • <span id="progVocabCount">0</span>w</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-xs font-bold text-muted">GOOGLE SHEETS</p>
+            <a id="sheetLinkBtn" href="#" target="_blank" rel="noopener" class="inline-block mt-2 text-xs font-bold text-orange-600 hover:underline">Buka Database &amp; Evaluasi ↗</a>
+          </div>
         </div>
+
+        <!-- Roadmap A1 -> C1 Mahir -->
+        <div class="glass-card rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-extrabold">🏆 Roadmap Kemampuan (A1 → C1 Mahir)</h3>
+              <p id="roadmapSummary" class="text-xs text-muted">Kumpulkan XP &amp; tingkatkan kualitas kalimat di percakapan agar naik level otomatis.</p>
+            </div>
+            <span id="progEvalCountBadge" class="px-3 py-1 rounded-full surface-subtle text-xs font-bold">0 Evaluasi AI</span>
+          </div>
+          <div id="levelRoadmapGrid" class="grid grid-cols-1 md:grid-cols-5 gap-3"></div>
+        </div>
+
+        <!-- Riwayat Evaluasi AI (dari tab Evaluations di Google Sheets) -->
+        <div class="glass-card rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold">📈 Riwayat Evaluasi AI Terbaru</h3>
+              <p class="text-xs text-muted">Tersimpan otomatis di tab <b>Evaluations</b> pada Google Sheets milikmu.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-orange-200/60 uppercase text-muted">
+                  <th class="py-2.5 pr-3">Waktu</th>
+                  <th class="py-2.5 pr-3">Kalimatmu</th>
+                  <th class="py-2.5 pr-3">Spk / Grm / Nat</th>
+                  <th class="py-2.5 pr-3">Est. CEFR</th>
+                  <th class="py-2.5 pr-3">+XP</th>
+                  <th class="py-2.5">Catatan AI</th>
+                </tr>
+              </thead>
+              <tbody id="evalTableBody" class="divide-y divide-orange-100/50"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Vocabulary Bank -->
         <div class="glass-card rounded-3xl p-6">
           <h3 class="text-lg font-extrabold mb-4">📚 Vocabulary Bank Saya</h3>
           <div class="overflow-x-auto">
@@ -536,12 +621,15 @@
             <div>
               <label class="block text-xs font-bold mb-1.5">Kecepatan Suara AI Tutor</label>
               <select id="setSpeechRate" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                <option value="0.8">0.8x (Lambat — Cocok untuk Pemula)</option>
-                <option value="1">1.0x (Normal — Natural)</option>
-                <option value="1.15">1.15x (Cepat — Tantangan Mahir)</option>
+                <option value="0.8">0.8x (Lambat — Cocok untuk A1/A2)</option>
+                <option value="1">1.0x (Normal — Cocok untuk B1/B2)</option>
+                <option value="1.15">1.15x (Cepat — Tantangan C1 Mahir)</option>
               </select>
             </div>
-            <button type="submit" class="px-6 py-3 rounded-2xl cta-gradient text-white font-bold text-sm shadow hover:opacity-95 transition">💾 Simpan Pengaturan</button>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="submit" class="px-6 py-3 rounded-2xl cta-gradient text-white font-bold text-sm shadow hover:opacity-95 transition">💾 Simpan Pengaturan</button>
+              <button type="button" onclick="handleResetAssessment()" class="px-4 py-3 rounded-2xl surface-subtle border border-rose-300 text-rose-600 font-bold text-xs hover:bg-rose-50 transition">🔄 Kalibrasi Ulang Level (A1)</button>
+            </div>
           </form>
         </div>
       </section>
@@ -551,11 +639,11 @@
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
 
   <script>
-    const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRaUf6gq_rBTVSjkDxAhagszciI6dWrgW/exec';
+    const APPS_SCRIPT_API_URL = '[https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRaUf6gq_rBTVSjkDxAhagszciI6dWrgW/exec](https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRaUf6gq_rBTVSjkDxAhagszciI6dWrgW/exec)';
 
     function hasValidApiUrl() {
       return typeof APPS_SCRIPT_API_URL === 'string' &&
-        APPS_SCRIPT_API_URL.startsWith('https://script.google.com/macros/s/') &&
+        APPS_SCRIPT_API_URL.startsWith('[https://script.google.com/macros/s/](https://script.google.com/macros/s/)') &&
         !APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC');
     }
 
@@ -598,7 +686,7 @@
 
     function makeAvatarSvg(bg1, bg2, emoji, label) {
       const svg =
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">' +
+        '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" viewBox="0 0 320 320">' +
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
         '<stop offset="0%" stop-color="' + bg1 + '"/><stop offset="100%" stop-color="' + bg2 + '"/>' +
         '</linearGradient></defs>' +
@@ -616,12 +704,29 @@
       duo: makeAvatarSvg('#fdba74', '#f97316', '🗣️', 'AI Coach Duo')
     };
 
+    const DEFAULT_LEVEL_TIERS = [
+      { code: 'A1', name: 'Pemula (Beginner)', minXp: 0, minScore: 0, desc: 'Membangun keberanian bicara & frasa dasar.' },
+      { code: 'A2', name: 'Dasar (Elementary)', minXp: 100, minScore: 48, desc: 'Ngobrol topik sehari-hari sederhana.' },
+      { code: 'B1', name: 'Menengah (Intermediate)', minXp: 300, minScore: 62, desc: 'Lancar bercerita & merespons spontan.' },
+      { code: 'B2', name: 'Menengah Atas (Upper-Int)', minXp: 650, minScore: 76, desc: 'Percakapan alami dengan idiom & opini jelas.' },
+      { code: 'C1', name: 'Mahir (Fluent)', minXp: 1200, minScore: 88, desc: 'Fasih, spontan, dan sangat natural.' }
+    ];
+
     const APP = {
       profile: {
         name: 'Zulham', tutorGender: 'male', tutorAvatarKey: 'male', streak: 1,
-        progress: { overall: 71, listening: 75, speaking: 72, vocabulary: 70, grammar: 68 },
+        xp: 0, evalCount: 0,
+        lastEvalNote: 'Mulai ngobrol di Voice atau Text Chat untuk mendapatkan penilaian kemampuan aslimu!',
+        level: {
+          index: 0, code: 'A1', name: 'Pemula (Beginner)', desc: 'Membangun keberanian bicara & frasa dasar.',
+          isMax: false, nextCode: 'A2', nextName: 'Dasar (Elementary)', nextMinXp: 100, nextMinScore: 48,
+          xpPercent: 0, xpNeeded: 100, scoreNeeded: 3
+        },
+        progress: { overall: 45, listening: 45, speaking: 45, vocabulary: 45, grammar: 45 },
         dailyGoal: 10, todayTurns: 0, speechRate: 1.0, theme: 'orange'
       },
+      levelTiers: DEFAULT_LEVEL_TIERS,
+      evaluations: [],
       characters: {}, resolvedImages: {}, vocab: [], lessons: [],
       chatScenario: 'Daily Conversation', chatHistory: [], voiceHistory: [],
       lastTutorReply: "Hey! How's your day going? Ready to chat in English?",
@@ -658,6 +763,8 @@
       applyTheme(savedTheme, false);
       applyActiveTutorImages();
       renderQuiz();
+      renderLevelRoadmap();
+      renderEvaluationsTable();
 
       if (hasValidApiUrl()) {
         google.script.run
@@ -695,6 +802,8 @@
     function onDashboardLoaded(data) {
       document.getElementById('loadingBanner').classList.add('hidden');
       APP.profile = data.profile || APP.profile;
+      if (Array.isArray(data.levelTiers) && data.levelTiers.length) APP.levelTiers = data.levelTiers;
+      APP.evaluations = data.evaluations || [];
       APP.characters = data.characters || {};
       APP.vocab = data.vocab || [];
       APP.lessons = data.lessons || [];
@@ -706,16 +815,18 @@
       const apiBox = document.getElementById('apiKeyStatusBox');
       if (data.hasApiKey) {
         apiBox.className = 'p-4 rounded-2xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
-        apiBox.textContent = '✅ Gemini API Aktif — AI Tutor terhubung langsung ke Google Sheets & Gemini.';
+        apiBox.textContent = '✅ Gemini API Aktif — Penilaian kemampuan & level (A1–C1) terhubung ke Google Sheets & Gemini.';
       } else {
         apiBox.className = 'p-4 rounded-2xl text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800';
-        apiBox.textContent = 'ℹ️ Mode Demo Aktif — Tambahkan GEMINI_API_KEY di Project Settings → Script Properties pada Apps Script agar AI menjawab dinamis.';
+        apiBox.textContent = 'ℹ️ Mode Demo Aktif — Tambahkan GEMINI_API_KEY di Project Settings → Script Properties pada Apps Script agar AI menilai otomatis.';
       }
 
       syncProfileUI();
       setupCharacterImages();
       renderLessons();
       renderVocabTable();
+      renderLevelRoadmap();
+      renderEvaluationsTable();
     }
 
     function setupCharacterImages() {
@@ -833,10 +944,48 @@
     function syncProfileUI() {
       const p = APP.profile;
       const pr = p.progress;
+      const lv = p.level || {
+        index: 0, code: 'A1', name: 'Pemula (Beginner)', desc: '',
+        isMax: false, nextCode: 'A2', nextName: 'Dasar', nextMinXp: 100, nextMinScore: 48,
+        xpPercent: 0, xpNeeded: 100, scoreNeeded: 0
+      };
+      const xp = Number(p.xp) || 0;
+
       document.getElementById('heroUserName').textContent = p.name;
+      document.getElementById('sidebarLevelTag').textContent = 'Level ' + lv.code + ' • ' + xp + ' XP';
+      document.getElementById('heroLevelBadge').textContent = '🏆 Level ' + lv.code + ' — ' + lv.name.split(' ')[0];
+      document.getElementById('heroXpBadge').textContent = xp + ' XP';
+      document.getElementById('heroLevelDesc').textContent = lv.desc || "Let's practice English today!";
+
+      document.getElementById('voiceLevelPill').textContent = 'Level ' + lv.code + ' • ' + xp + ' XP';
+      document.getElementById('chatLevelSub').textContent = '● Online • Level ' + lv.code + ' (' + xp + ' XP) • Auto Penilaian & Koreksi Indo';
+
+      document.getElementById('homeLevelTitle').textContent = 'Level ' + lv.code + ' — ' + lv.name;
+      document.getElementById('homeLevelBar').style.width = (lv.xpPercent || 0) + '%';
+      document.getElementById('homeLastEvalNote').textContent = '💬 Catatan terakhir: ' + (p.lastEvalNote || '');
+
+      let reqText = '🎉 Kamu sudah mencapai level tertinggi (C1 Mahir)!';
+      if (!lv.isMax && lv.nextCode) {
+        const parts = [];
+        if (lv.xpNeeded > 0) parts.push('+' + lv.xpNeeded + ' XP');
+        if (lv.scoreNeeded > 0) parts.push('skor rata-rata ≥ ' + lv.nextMinScore + '%');
+        reqText = parts.length
+          ? 'Syarat ke ' + lv.nextCode + ': butuh ' + parts.join(' & ')
+          : 'Siap naik ke ' + lv.nextCode + ' pada evaluasi berikutnya!';
+      }
+      document.getElementById('homeLevelRequirement').textContent = reqText;
+      document.getElementById('sidebarNextLevelHint').textContent = lv.isMax
+        ? '🏆 Level Maksimal: C1 Mahir!'
+        : 'Menuju ' + lv.nextCode + ' (' + lv.xpPercent + '% XP)';
+
       document.getElementById('streakDays').textContent = p.streak;
-      document.getElementById('progStreak').textContent = p.streak + ' Days';
+      document.getElementById('progStreak').textContent = p.streak + 'd';
+      document.getElementById('progLevelCode').textContent = lv.code + ' • ' + lv.name.split(' ')[0];
+      document.getElementById('progXp').textContent = xp + ' XP';
       document.getElementById('progOverall').textContent = pr.overall + '%';
+      document.getElementById('progEvalCountBadge').textContent = (p.evalCount || 0) + ' Evaluasi AI';
+      document.getElementById('roadmapSummary').textContent = reqText;
+
       document.getElementById('overallScoreText').textContent = pr.overall + '%';
       document.getElementById('overallRing').style.strokeDashoffset = 314 - (314 * pr.overall) / 100;
 
@@ -859,6 +1008,55 @@
       document.getElementById('setSpeechRate').value = String(p.speechRate || 1);
       document.getElementById('btnSpeechRate').textContent = '🔊 Speed: ' + (p.speechRate || 1) + 'x';
       selectTutorVisualOnly(p.tutorGender);
+      renderLevelRoadmap();
+    }
+
+    function renderLevelRoadmap() {
+      const grid = document.getElementById('levelRoadmapGrid');
+      if (!grid) return;
+      const currentIdx = (APP.profile.level && typeof APP.profile.level.index === 'number') ? APP.profile.level.index : 0;
+
+      grid.innerHTML = APP.levelTiers.map((t, idx) => {
+        const isCurrent = idx === currentIdx;
+        const isUnlocked = idx < currentIdx;
+        let cardCls = 'rounded-2xl p-4 border transition ';
+        let statusTag = '';
+        if (isCurrent) {
+          cardCls += 'cta-gradient text-white border-transparent shadow-md';
+          statusTag = '<span class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-extrabold">AKTIF</span>';
+        } else if (isUnlocked) {
+          cardCls += 'vocab-box border-emerald-300';
+          statusTag = '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">✓ LULUS</span>';
+        } else {
+          cardCls += 'surface-subtle border-orange-200/60 opacity-80';
+          statusTag = '<span class="px-2 py-0.5 rounded-full bg-slate-500/15 text-[10px] font-bold">TERKUNCI</span>';
+        }
+        return '<div class="' + cardCls + '">' +
+          '<div class="flex items-center justify-between mb-2"><span class="text-lg font-extrabold">' + escapeHtml(t.code) + '</span>' + statusTag + '</div>' +
+          '<p class="text-xs font-extrabold">' + escapeHtml(t.name) + '</p>' +
+          '<p class="text-[11px] mt-1 ' + (isCurrent ? 'text-white/90' : 'text-muted') + '">' + escapeHtml(t.desc) + '</p>' +
+          '<p class="text-[10px] font-bold mt-2.5 ' + (isCurrent ? 'text-white/95' : 'text-orange-600') + '">Syarat: ' + t.minXp + ' XP • Skor ≥ ' + t.minScore + '%</p>' +
+          '</div>';
+      }).join('');
+    }
+
+    function renderEvaluationsTable() {
+      const tbody = document.getElementById('evalTableBody');
+      if (!tbody) return;
+      if (!APP.evaluations || !APP.evaluations.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-xs text-muted">Belum ada riwayat evaluasi AI. Mulai percakapan di Voice Conversation atau Text Chat!</td></tr>';
+        return;
+      }
+      tbody.innerHTML = APP.evaluations.map((ev) => {
+        return '<tr>' +
+          '<td class="py-2.5 pr-3 whitespace-nowrap text-muted">' + escapeHtml(ev.timestamp.slice(5, 16)) + '</td>' +
+          '<td class="py-2.5 pr-3 font-semibold max-w-[220px] truncate" title="' + escapeHtml(ev.userMessage) + '">' + escapeHtml(ev.userMessage) + '</td>' +
+          '<td class="py-2.5 pr-3 whitespace-nowrap font-bold">' + ev.speaking + ' / ' + ev.grammar + ' / ' + ev.naturalness + '</td>' +
+          '<td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full surface-subtle font-extrabold">' + escapeHtml(ev.turnCefr) + '</span></td>' +
+          '<td class="py-2.5 pr-3 font-extrabold text-emerald-600">+' + ev.xpEarned + '</td>' +
+          '<td class="py-2.5 text-muted">' + escapeHtml(ev.note) + '</td>' +
+          '</tr>';
+      }).join('');
     }
 
     function selectTutorVisualOnly(gender) {
@@ -954,7 +1152,6 @@
       const rate = Number(APP.profile.speechRate) || 1.0;
       const queue = [{ text: res.reply, lang: 'en-US' }];
 
-      // Jika ada koreksi & fitur koreksi suara aktif, AI beralih santai ke bahasa Indonesia
       const hasCorrection = res.feedbackIndo && !res.feedbackIndo.startsWith('Debug Gemini API:');
       if (APP.speakIndoFeedback && hasCorrection) {
         queue.push({ text: res.feedbackIndo, lang: 'id-ID' });
@@ -1127,7 +1324,7 @@
         escapeHtml(text) + '</div></div>'
       );
       wrap.scrollTop = wrap.scrollHeight;
-      document.getElementById('voiceStatus').textContent = 'AI Tutor sedang berpikir...';
+      document.getElementById('voiceStatus').textContent = 'AI Tutor menilai & membalas...';
       APP.voiceHistory.push({ role: 'user', text: text });
 
       google.script.run
@@ -1136,7 +1333,11 @@
           APP.lastTutorResponse = res;
           APP.voiceHistory.push({ role: 'model', text: res.reply });
           if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
+          if (Array.isArray(res.evaluations)) { APP.evaluations = res.evaluations; renderEvaluationsTable(); }
           renderTutorReplyBubble(wrap, res);
+          if (res.leveledUp) {
+            showToast('🎉 LEVEL UP! Kamu naik ke Level ' + res.newLevel + '!');
+          }
           speakTutorResponse(res);
         })
         .withFailureHandler((err) => {
@@ -1191,7 +1392,11 @@
           APP.lastTutorResponse = res;
           APP.chatHistory.push({ role: 'model', text: res.reply });
           if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
+          if (Array.isArray(res.evaluations)) { APP.evaluations = res.evaluations; renderEvaluationsTable(); }
           renderTutorReplyBubble(wrap, res);
+          if (res.leveledUp) {
+            showToast('🎉 LEVEL UP! Kamu naik ke Level ' + res.newLevel + '!');
+          }
         })
         .withFailureHandler((err) => {
           sendBtn.disabled = false;
@@ -1211,6 +1416,7 @@
       const vocabJson = res.vocab ? encodeAttr(JSON.stringify(res.vocab)) : '';
       const safeBetter = encodeAttr(res.betterVersion || '');
       const safeFeedback = encodeAttr(res.feedbackIndo || '');
+
       const feedbackHtml = (res.betterVersion || res.feedbackIndo)
         ? '<div class="feedback-box mt-2.5 p-3 rounded-xl text-xs space-y-1.5">' +
           (res.betterVersion
@@ -1223,18 +1429,31 @@
             : '') +
           '</div>'
         : '';
+
+      const ev = res.assessment;
+      const evalHtml = ev
+        ? '<div class="eval-box mt-2 p-2.5 rounded-xl text-[11px] space-y-1">' +
+          '<div class="flex flex-wrap items-center justify-between gap-1.5 font-extrabold">' +
+          '<span>🎯 Speaking ' + ev.speakingScore + ' • Grammar ' + ev.grammarScore + ' • Natural ' + ev.naturalnessScore + '</span>' +
+          '<span>Est. ' + escapeHtml(ev.cefrEstimate) + ' • +' + ev.xpEarned + ' XP</span></div>' +
+          (ev.shortNote ? '<p class="opacity-90">' + escapeHtml(ev.shortNote) + '</p>' : '') +
+          (res.leveledUp ? '<p class="font-extrabold text-orange-600">🎉 LEVEL UP! Selamat naik ke Level ' + escapeHtml(res.newLevel) + '!</p>' : '') +
+          '</div>'
+        : '';
+
       const vocabHtml = (res.vocab && res.vocab.word)
         ? '<div class="vocab-box mt-2 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl text-xs">' +
           '<div><span class="vocab-word font-extrabold text-emerald-800">' + escapeHtml(res.vocab.word) + '</span> — ' + escapeHtml(res.vocab.meaning) + '</div>' +
           '<button onclick="saveVocabFromChip(\'' + vocabJson + '\', this)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">+ Simpan</button></div>'
         : '';
+
       const safeReply = encodeAttr(res.reply || '');
       container.insertAdjacentHTML('beforeend',
         '<div class="flex items-start gap-2.5 max-w-2xl"><div class="glass-card rounded-2xl rounded-tl-none p-4 w-full">' +
         '<div class="flex items-start justify-between gap-2"><p class="text-sm font-medium leading-relaxed">' + escapeHtml(res.reply) + '</p>' +
         '<button onclick="speakEnglish(decodeURIComponent(\'' + safeReply + '\'))" class="shrink-0 p-1.5 rounded-lg surface-subtle text-xs" title="Dengar balasan">🔊</button></div>' +
         '<p class="text-xs text-muted mt-1.5 italic">' + escapeHtml(res.translation || '') + '</p>' +
-        feedbackHtml + vocabHtml + '</div></div>'
+        feedbackHtml + evalHtml + vocabHtml + '</div></div>'
       );
       container.scrollTop = container.scrollHeight;
     }
@@ -1248,7 +1467,7 @@
         .withSuccessHandler((list) => {
           APP.vocab = list;
           renderVocabTable();
-          showToast('Kosakata tersimpan!');
+          showToast('Kosakata tersimpan! (+5 XP)');
         })
         .withFailureHandler((err) => {
           btn.disabled = false;
@@ -1278,7 +1497,7 @@
           '<p class="text-xs text-muted mt-2.5">💡 ' + escapeHtml(l.tip) + '</p></div>' +
           '<div class="flex gap-2">' +
           '<button onclick="practiceLessonInChat(decodeURIComponent(\'' + safePrompt + '\'))" class="flex-1 py-2.5 rounded-xl surface-subtle text-xs font-bold">Latih di Chat</button>' +
-          '<button onclick="markLessonDone(decodeURIComponent(\'' + safeId + '\'), decodeURIComponent(\'' + safeTitle + '\'))" class="flex-1 py-2.5 rounded-xl cta-gradient text-white text-xs font-bold">Tandai Selesai (+XP)</button>' +
+          '<button onclick="markLessonDone(decodeURIComponent(\'' + safeId + '\'), decodeURIComponent(\'' + safeTitle + '\'))" class="flex-1 py-2.5 rounded-xl cta-gradient text-white text-xs font-bold">Tandai Selesai (+15 XP)</button>' +
           '</div></div>';
       }).join('');
     }
@@ -1294,7 +1513,7 @@
           APP.lessons = APP.lessons.map((l) => l.id === id ? Object.assign({}, l, { completed: true }) : l);
           if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
           renderLessons();
-          showToast('Daily Lesson selesai! 🎉');
+          showToast('Daily Lesson selesai! +15 XP 🎉');
         })
         .withFailureHandler((err) => showToast('Gagal menyimpan: ' + err.message))
         .completeActivity({ type: 'lesson', id: id, title: title, score: 100, skill: 'listening' });
@@ -1332,7 +1551,7 @@
       if (idx === q.answer) {
         APP.quizScore += 1;
         fb.className = 'p-4 rounded-2xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
-        fb.innerHTML = '✅ Benar! ' + escapeHtml(q.explain) + ' <button onclick="nextQuiz()" class="ml-2 underline font-extrabold">Lanjut →</button>';
+        fb.innerHTML = '✅ Benar! (+10 XP) ' + escapeHtml(q.explain) + ' <button onclick="nextQuiz()" class="ml-2 underline font-extrabold">Lanjut →</button>';
         if (hasValidApiUrl()) {
           google.script.run
             .withSuccessHandler((res) => { if (res.profile) { APP.profile = res.profile; syncProfileUI(); } })
@@ -1386,12 +1605,24 @@
         .saveSettings(payload);
     }
 
+    function handleResetAssessment() {
+      if (!confirm('Yakin ingin mengkalibrasi ulang XP & skor kemampuan ke awal (Level A1)? Riwayat chat & kosakata tetap aman.')) return;
+      google.script.run
+        .withSuccessHandler((res) => {
+          if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
+          if (Array.isArray(res.evaluations)) { APP.evaluations = res.evaluations; renderEvaluationsTable(); }
+          showToast('Level & skor dikalibrasi ulang ke A1!');
+        })
+        .withFailureHandler((err) => showToast('Gagal reset: ' + err.message))
+        .resetAssessment();
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3600);
     }
 
     function encodeAttr(str) {
