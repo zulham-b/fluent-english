@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fluent English — AI English Learning Dashboard</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
   <style>
     :root,
     [data-theme="orange"] {
@@ -79,17 +79,11 @@
       color: #ffffff !important;
       box-shadow: 0 10px 20px -8px rgba(234, 88, 12, 0.45);
     }
-    .hero-gradient {
-      background: linear-gradient(125deg, var(--accent-from) 0%, var(--accent-to) 100%);
-    }
-    .cta-gradient {
-      background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
-    }
+    .hero-gradient { background: linear-gradient(125deg, var(--accent-from) 0%, var(--accent-to) 100%); }
+    .cta-gradient { background: linear-gradient(135deg, var(--accent-from), var(--accent-to)); }
     .surface-subtle { background: var(--surface-subtle); }
     .text-muted { color: var(--text-muted); }
-    .pulse-ring {
-      animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-    }
+    .pulse-ring { animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
     @keyframes pulseRing {
       0% { transform: scale(0.92); opacity: 0.72; }
       70% { transform: scale(1.22); opacity: 0; }
@@ -244,10 +238,10 @@
                 <button onclick="switchTab('voice')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
                     <div class="w-12 h-12 rounded-2xl surface-subtle flex items-center justify-center text-2xl">🎙️</div>
-                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">AI Nilai +XP</span>
+                    <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">1 Suara Langsung</span>
                   </div>
                   <h4 class="font-extrabold text-base mt-4">Voice Conversation</h4>
-                  <p class="text-xs text-muted mt-1">Ngobrol santai + penilaian kemampuan otomatis &amp; koreksi Indo</p>
+                  <p class="text-xs text-muted mt-1">Ngobrol santai bareng Raka/Naya + koreksi langsung tanpa kaku</p>
                 </button>
                 <button onclick="switchTab('chat')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
@@ -255,7 +249,7 @@
                     <span class="px-2.5 py-1 rounded-full surface-subtle text-[11px] font-bold">Auto Assess</span>
                   </div>
                   <h4 class="font-extrabold text-base mt-4">Text Chat</h4>
-                  <p class="text-xs text-muted mt-1">Chat santai dengan skor grammar, kosakata &amp; koreksi Indonesia</p>
+                  <p class="text-xs text-muted mt-1">Chat santai dengan koreksi langsung &amp; penilaian CEFR</p>
                 </button>
                 <button onclick="switchTab('lesson')" class="glass-card rounded-2xl p-5 text-left hover:-translate-y-0.5 transition">
                   <div class="flex items-start justify-between">
@@ -285,7 +279,6 @@
                 <button onclick="switchTab('progress')" class="text-xs font-bold text-orange-600 hover:underline">Roadmap &amp; Riwayat →</button>
               </div>
 
-              <!-- Level Progress Strip -->
               <div class="p-4 rounded-2xl surface-subtle border border-orange-200/70 space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                   <span id="homeLevelTitle" class="text-orange-600">Level A1 — Pemula (Beginner)</span>
@@ -294,7 +287,7 @@
                 <div class="w-full h-2.5 bg-white/80 rounded-full overflow-hidden">
                   <div id="homeLevelBar" class="h-full cta-gradient rounded-full transition-all duration-700" style="width: 0%"></div>
                 </div>
-                <p id="homeLastEvalNote" class="text-[11px] text-muted">Mulai ngobrol di Voice atau Text Chat untuk mendapatkan penilaian kemampuan aslimu!</p>
+                <p id="homeLastEvalNote" class="text-[11px] text-muted">Mulai ngobrol santai biar tutor langsung nilai level aslimu!</p>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
@@ -346,19 +339,19 @@
                   <h3 class="font-extrabold text-base">AI Tutor</h3>
                   <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Online</span>
                 </div>
-                <span class="text-[11px] font-bold text-orange-500">Adaptive CEFR</span>
+                <span class="text-[11px] font-bold text-orange-500">Bilingual ID/EN</span>
               </div>
               <div class="mb-3">
-                <p class="text-xs font-bold text-muted mb-2">Choose Your Tutor:</p>
+                <p class="text-xs font-bold text-muted mb-2">Choose Your Buddy:</p>
                 <div class="grid grid-cols-2 gap-2 p-1 surface-subtle border border-orange-200/60 rounded-xl">
-                  <button id="btnTutorMale" onclick="selectTutor('male')" class="py-2 rounded-lg text-xs font-bold transition bg-white text-orange-600 shadow-sm">👨 Male</button>
-                  <button id="btnTutorFemale" onclick="selectTutor('female')" class="py-2 rounded-lg text-xs font-bold transition text-muted">👩 Female</button>
+                  <button id="btnTutorMale" onclick="selectTutor('male')" class="py-2 rounded-lg text-xs font-bold transition bg-white text-orange-600 shadow-sm">👨 Raka (Male)</button>
+                  <button id="btnTutorFemale" onclick="selectTutor('female')" class="py-2 rounded-lg text-xs font-bold transition text-muted">👩 Naya (Female)</button>
                 </div>
               </div>
               <div class="relative rounded-2xl overflow-hidden surface-subtle border border-orange-200/70">
                 <img id="imgHomeTutor" alt="AI Tutor Character" class="w-full h-56 object-cover object-top transition duration-300" />
                 <div class="absolute bottom-3 left-3 right-3 glass-card rounded-2xl p-3 shadow-md">
-                  <p id="tutorGreetingBubble" class="text-xs font-semibold leading-snug">"Hey! How's it going today? Ready to chat in English?"</p>
+                  <p id="tutorGreetingBubble" class="text-xs font-semibold leading-snug">"Hey! Gue Raka, yuk ngobrol santai pakai bahasa Inggris hari ini!"</p>
                 </div>
               </div>
               <div class="flex items-center justify-between mt-3">
@@ -396,10 +389,10 @@
       <!-- VOICE -->
       <section id="tab-voice" class="tab-view hidden space-y-5">
         <div class="glass-card rounded-3xl p-5 md:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 class="text-xl font-extrabold">🎙️ Voice Conversation</h2>
-              <p class="text-xs text-muted">Ngobrol santai — AI menilai kemampuanmu, memberi +XP, dan menjelaskan koreksi pakai bahasa Indonesia.</p>
+              <p class="text-xs text-muted">Ngobrol santai dalam 1 suara langsung — tutor otomatis mengoreksi di obrolannya sendiri tanpa pihak ke-3.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <span id="voiceLevelPill" class="px-3 py-2 rounded-xl cta-gradient text-white text-xs font-extrabold">Level A1</span>
@@ -411,17 +404,25 @@
                 <option value="Level Challenge (Debate & Opinion)">🎯 Tantangan Level (Opini)</option>
                 <option value="Free Topic">Free Topic</option>
               </select>
-              <button onclick="toggleIndoFeedbackVoice()" id="btnIndoVoice" class="px-3 py-2 rounded-xl surface-subtle border border-orange-200/70 text-xs font-bold">🇮🇩 Koreksi Suara: ON</button>
+              <select id="voiceSelect" onchange="onVoiceSelectChange()" class="max-w-[200px] px-3 py-2 rounded-xl border text-xs font-semibold" title="Pilih suara tutor">
+                <option value="">🗣️ Suara Otomatis</option>
+              </select>
               <button onclick="toggleSpeechRate()" id="btnSpeechRate" class="px-3 py-2 rounded-xl surface-subtle border border-orange-200/70 text-xs font-bold">🔊 Speed: 1.0x</button>
             </div>
           </div>
+
+          <div id="voiceQualityHint" class="hidden mb-4 px-3.5 py-2.5 rounded-2xl bg-sky-50 border border-sky-200 text-sky-900 text-[11px] font-medium flex flex-wrap items-center justify-between gap-2">
+            <span>💡 <b>Tips Suara Natural:</b> Chrome Windows belum punya suara pria Indonesia/bilingual natural. Buka link ini di <b>Microsoft Edge</b> agar Raka/Naya otomatis memakai suara <b>Neural Natural (Andrew/Ava Multilingual atau Ardi/Gadis)</b> yang santai &amp; tidak kaku!</span>
+            <button onclick="document.getElementById('voiceQualityHint').classList.add('hidden')" class="font-extrabold underline">Tutup</button>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-5 flex flex-col items-center text-center p-5 md:p-6 rounded-3xl surface-subtle border border-orange-200/70">
               <div class="relative mb-4">
                 <div id="voicePulseRing" class="hidden absolute -inset-3 rounded-full bg-orange-400/40 pulse-ring"></div>
                 <img id="imgVoiceTutor" alt="Voice Tutor" class="relative w-32 h-32 md:w-44 md:h-44 rounded-full object-cover object-top border-4 border-white shadow-xl" />
               </div>
-              <h3 id="voiceTutorName" class="font-extrabold text-lg">AI Tutor (Male)</h3>
+              <h3 id="voiceTutorName" class="font-extrabold text-lg">Raka — AI Buddy (Male)</h3>
               <p id="voiceStatus" class="text-xs font-semibold text-orange-600 mt-1">Siap mendengarkan suaramu</p>
               <div class="mt-5 flex items-center gap-3">
                 <button id="btnMicRecord" onclick="toggleVoiceRecognition()" class="px-6 py-3.5 rounded-2xl cta-gradient text-white font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center gap-2">
@@ -434,8 +435,8 @@
             <div class="lg:col-span-7 flex flex-col h-[430px] rounded-3xl border border-orange-200/70 surface-subtle overflow-hidden">
               <div id="voiceTranscriptList" class="flex-1 p-4 overflow-y-auto space-y-3">
                 <div class="glass-card rounded-2xl p-3.5 max-w-[88%]">
-                  <p class="text-xs font-bold text-orange-600 mb-1">AI Tutor</p>
-                  <p class="text-sm">Hey! How's your day going? Tap the mic and let's just chat casually in English — every reply earns XP and updates your level!</p>
+                  <p class="text-xs font-bold text-orange-600 mb-1" id="voiceIntroName">Raka</p>
+                  <p class="text-sm">Hey! How's your day going? Tap the mic and let's just chat casually — kalau ada yang kurang pas nanti aku langsung koreksi santai ya!</p>
                 </div>
               </div>
               <form onsubmit="handleVoiceManualSubmit(event)" class="p-3 glass-card border-t flex gap-2">
@@ -454,8 +455,8 @@
             <div class="flex items-center gap-3">
               <img id="imgChatTutor" alt="Tutor" class="w-11 h-11 rounded-full object-cover object-top border-2 border-orange-300" />
               <div>
-                <h2 id="chatTutorHeader" class="font-extrabold text-sm">AI Tutor (Male)</h2>
-                <p id="chatLevelSub" class="text-xs text-emerald-600 font-semibold">● Online • Level A1 • Auto Penilaian &amp; Koreksi Indo</p>
+                <h2 id="chatTutorHeader" class="font-extrabold text-sm">Raka — AI Buddy (Male)</h2>
+                <p id="chatLevelSub" class="text-xs text-emerald-600 font-semibold">● Online • Level A1 • Obrolan Santai &amp; Koreksi Langsung</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-1.5" id="scenarioChips">
@@ -468,15 +469,14 @@
           <div id="chatMessages" class="flex-1 p-5 overflow-y-auto space-y-4 surface-subtle">
             <div class="flex items-start gap-3 max-w-2xl">
               <div class="glass-card rounded-2xl rounded-tl-none p-4">
-                <p class="text-sm font-medium">Hey! What's up? Let's chat casually in English — I'll score your phrasing, give you XP, and share quick tips in Indonesian whenever needed!</p>
-                <p class="text-xs text-muted mt-1.5 italic">Terjemahan: Hai! Apa kabar? Yuk ngobrol santai pakai bahasa Inggris — aku bakal nilai kalimatmu, kasih XP, dan beri tips singkat pakai bahasa Indonesia kalau diperlukan!</p>
+                <p class="text-sm font-medium">Hey! What's up? Yuk ngobrol santai pakai bahasa Inggris — kalau ada kalimat yang kurang pas, aku langsung bantu benerin di obrolan kita!</p>
               </div>
             </div>
           </div>
           <div class="p-4 border-t border-orange-200/60 space-y-2.5">
             <div class="flex flex-wrap gap-1.5">
               <button onclick="fillChatPrompt('Hi! Today I feel really excited to level up my English speaking skills.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">💡 "Today I feel excited..."</button>
-              <button onclick="fillChatPrompt('Yesterday I go to coffee shop and drink iced coffee very delicious.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">☕ Tes Koreksi Santai</button>
+              <button onclick="fillChatPrompt('Yesterday I go to coffee shop and drink iced coffee very delicious.')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">☕ Tes Koreksi Langsung</button>
               <button onclick="fillChatPrompt('Gimana cara bilang aku lagi sibuk banget hari ini dalam bahasa Inggris?')" class="px-3 py-1 rounded-full surface-subtle text-[11px] font-semibold">🇮🇩 Tanya Pakai Indo</button>
             </div>
             <form onsubmit="handleTextChatSubmit(event)" class="flex gap-2">
@@ -535,7 +535,6 @@
           </div>
         </div>
 
-        <!-- Roadmap A1 -> C1 Mahir -->
         <div class="glass-card rounded-3xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -547,7 +546,6 @@
           <div id="levelRoadmapGrid" class="grid grid-cols-1 md:grid-cols-5 gap-3"></div>
         </div>
 
-        <!-- Riwayat Evaluasi AI (dari tab Evaluations di Google Sheets) -->
         <div class="glass-card rounded-3xl p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
@@ -572,7 +570,6 @@
           </div>
         </div>
 
-        <!-- Vocabulary Bank -->
         <div class="glass-card rounded-3xl p-6">
           <h3 class="text-lg font-extrabold mb-4">📚 Vocabulary Bank Saya</h3>
           <div class="overflow-x-auto">
@@ -609,8 +606,8 @@
               <div>
                 <label class="block text-xs font-bold mb-1.5">Default AI Tutor</label>
                 <select id="setTutorGender" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                  <option value="male">Male Tutor</option>
-                  <option value="female">Female Tutor</option>
+                  <option value="male">Raka (Male Buddy)</option>
+                  <option value="female">Naya (Female Buddy)</option>
                 </select>
               </div>
               <div>
@@ -621,8 +618,8 @@
             <div>
               <label class="block text-xs font-bold mb-1.5">Kecepatan Suara AI Tutor</label>
               <select id="setSpeechRate" class="w-full px-4 py-2.5 rounded-xl border text-sm">
-                <option value="0.8">0.8x (Lambat — Cocok untuk A1/A2)</option>
-                <option value="1">1.0x (Normal — Cocok untuk B1/B2)</option>
+                <option value="0.85">0.85x (Santai — Cocok untuk A1/A2)</option>
+                <option value="1">1.0x (Normal — Natural)</option>
                 <option value="1.15">1.15x (Cepat — Tantangan C1 Mahir)</option>
               </select>
             </div>
@@ -639,11 +636,11 @@
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
 
   <script>
-    const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRaUf6gq_rBTVSjkDxAhagszciI6dWrgW/exec';
+    const APPS_SCRIPT_API_URL = '[https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRaUf6gq_rBTVSjkDxAhagszciI6dWrgW/exec](https://script.google.com/macros/s/AKfycbxFjHn1KMkLfSd6N1YPFLwqXcTWhULjNp0HRaUf6gq_rBTVSjkDxAhagszciI6dWrgW/exec)';
 
     function hasValidApiUrl() {
       return typeof APPS_SCRIPT_API_URL === 'string' &&
-        APPS_SCRIPT_API_URL.startsWith('https://script.google.com/macros/s/') &&
+        APPS_SCRIPT_API_URL.startsWith('[https://script.google.com/macros/s/](https://script.google.com/macros/s/)') &&
         !APPS_SCRIPT_API_URL.includes('TEMPEL_URL_EXEC');
     }
 
@@ -662,11 +659,8 @@
               })
               .then(async (r) => {
                 const txt = await r.text();
-                try {
-                  return JSON.parse(txt);
-                } catch (_) {
-                  throw new Error('Respons Apps Script bukan JSON. Pastikan Deploy Web app: Execute as Me, Who has access: Anyone.');
-                }
+                try { return JSON.parse(txt); }
+                catch (_) { throw new Error('Respons Apps Script bukan JSON. Cek Deploy Web app: Anyone.'); }
               })
               .then((res) => {
                 if (!res || res.ok === false || res.error) {
@@ -674,9 +668,7 @@
                 }
                 if (onSuccess) onSuccess(res.data);
               })
-              .catch((err) => {
-                if (onFailure) onFailure(err);
-              });
+              .catch((err) => { if (onFailure) onFailure(err); });
             };
           }
         });
@@ -686,7 +678,7 @@
 
     function makeAvatarSvg(bg1, bg2, emoji, label) {
       const svg =
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">' +
+        '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" viewBox="0 0 320 320">' +
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
         '<stop offset="0%" stop-color="' + bg1 + '"/><stop offset="100%" stop-color="' + bg2 + '"/>' +
         '</linearGradient></defs>' +
@@ -699,9 +691,9 @@
     }
 
     const FALLBACK_AVATARS = {
-      male: makeAvatarSvg('#fb923c', '#ea580c', '🧑‍🏫', 'Male Coach'),
-      female: makeAvatarSvg('#f472b6', '#ea580c', '👩‍🏫', 'Female Coach'),
-      duo: makeAvatarSvg('#fdba74', '#f97316', '🗣️', 'AI Coach Duo')
+      male: makeAvatarSvg('#fb923c', '#ea580c', '🧑🏽‍💻', 'Raka • Buddy'),
+      female: makeAvatarSvg('#f472b6', '#ea580c', '👩🏽‍💻', 'Naya • Buddy'),
+      duo: makeAvatarSvg('#fdba74', '#f97316', '🗣️', 'Raka & Naya')
     };
 
     const DEFAULT_LEVEL_TIERS = [
@@ -716,7 +708,7 @@
       profile: {
         name: 'Zulham', tutorGender: 'male', tutorAvatarKey: 'male', streak: 1,
         xp: 0, evalCount: 0,
-        lastEvalNote: 'Mulai ngobrol di Voice atau Text Chat untuk mendapatkan penilaian kemampuan aslimu!',
+        lastEvalNote: 'Mulai ngobrol santai biar tutor langsung nilai level aslimu!',
         level: {
           index: 0, code: 'A1', name: 'Pemula (Beginner)', desc: 'Membangun keberanian bicara & frasa dasar.',
           isMax: false, nextCode: 'A2', nextName: 'Dasar (Elementary)', nextMinXp: 100, nextMinScore: 48,
@@ -729,10 +721,10 @@
       evaluations: [],
       characters: {}, resolvedImages: {}, vocab: [], lessons: [],
       chatScenario: 'Daily Conversation', chatHistory: [], voiceHistory: [],
-      lastTutorReply: "Hey! How's your day going? Ready to chat in English?",
+      lastTutorReply: "Hey! How's your day going? Ready to chat casually in English?",
       lastTutorResponse: null,
-      speakIndoFeedback: true,
       availableVoices: [],
+      selectedVoiceURI: localStorage.getItem('fluent_voice_uri') || '',
       isRecording: false, recognition: null,
       quizIndex: 0, quizScore: 0, quizAnswered: false
     };
@@ -744,20 +736,191 @@
       { q: 'Meminta lawan bicara mengulang ucapannya dengan sopan:', options: ['What? Repeat again!', 'Speak louder please, I cannot listen.', 'Sorry, could you say that again, please?'], answer: 2, explain: '"Could you say that again, please?" sangat sopan.' }
     ];
 
-    function loadBrowserVoices() {
+    // --- SISTEM 1 SUARA NATURAL (TANPA PIHAK KE-3) ---
+    function isVoiceBilingualOrIndo(v) {
+      if (!v) return false;
+      const name = (v.name || '').toLowerCase();
+      const lang = (v.lang || '').toLowerCase();
+      return name.includes('multilingual') || lang.startsWith('id');
+    }
+
+    function scoreVoiceForTutor(v, gender) {
+      const name = (v.name || '').toLowerCase();
+      const lang = (v.lang || '').toLowerCase();
+      const isEn = lang.startsWith('en');
+      const isId = lang.startsWith('id');
+      if (!isEn && !isId && !name.includes('multilingual')) return -100;
+
+      const femaleHints = ['female', 'ava', 'emma', 'gadis', 'damayanti', 'aria', 'jenny', 'samantha', 'victoria', 'karen', 'zira', 'sara', 'google us english', 'google bahasa indonesia'];
+      const maleHints = ['male', 'andrew', 'brian', 'ardi', 'andika', 'guy', 'steffan', 'daniel', 'alex', 'david', 'mark', 'google uk english male'];
+
+      const looksFemale = femaleHints.some(h => name.includes(h));
+      const looksMale = maleHints.some(h => name.includes(h));
+
+      let score = 0;
+      if (gender === 'male') {
+        if (looksMale) score += 45;
+        if (looksFemale) score -= 60;
+      } else {
+        if (looksFemale) score += 45;
+        if (looksMale) score -= 60;
+      }
+
+      // Prioritas tertinggi: suara Neural / Natural / Multilingual (tidak kaku)
+      if (name.includes('multilingual') && (name.includes('natural') || name.includes('online'))) score += 80;
+      else if (isId && (name.includes('natural') || name.includes('online'))) score += 70;
+      else if (name.includes('natural') || name.includes('online')) score += 55;
+      else if (name.includes('google')) score += 35;
+
+      if (isId && !looksFemale && gender === 'male') score += 20;
+      if (isId && gender === 'female') score += 25;
+
+      // Penalti suara SAPI5 Windows lama yang kaku seperti robot
+      if (name.includes('david') || name.includes('zira') || name.includes('mark') || name.includes('hazel')) {
+        score -= 35;
+      }
+      return score;
+    }
+
+    function getBestTutorVoice() {
+      const voices = APP.availableVoices.length
+        ? APP.availableVoices
+        : (('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : []);
+      if (!voices || !voices.length) return null;
+
+      if (APP.selectedVoiceURI) {
+        const manual = voices.find(v => v.voiceURI === APP.selectedVoiceURI);
+        if (manual) return manual;
+      }
+
+      const gender = APP.profile.tutorGender === 'female' ? 'female' : 'male';
+      const ranked = voices
+        .map(v => ({ voice: v, score: scoreVoiceForTutor(v, gender) }))
+        .filter(x => x.score > -50)
+        .sort((a, b) => b.score - a.score);
+
+      return ranked.length ? ranked[0].voice : voices[0];
+    }
+
+    function populateVoiceDropdown() {
       if (!('speechSynthesis' in window)) return;
       APP.availableVoices = window.speechSynthesis.getVoices() || [];
+      const sel = document.getElementById('voiceSelect');
+      if (!sel || !APP.availableVoices.length) return;
+
+      const relevant = APP.availableVoices.filter(v => {
+        const l = (v.lang || '').toLowerCase();
+        const n = (v.name || '').toLowerCase();
+        return l.startsWith('id') || l.startsWith('en') || n.includes('multilingual');
+      });
+
+      const gender = APP.profile.tutorGender === 'female' ? 'female' : 'male';
+      relevant.sort((a, b) => scoreVoiceForTutor(b, gender) - scoreVoiceForTutor(a, gender));
+
+      sel.innerHTML = '<option value="">🗣️ Suara Otomatis (Terbaik)</option>' +
+        relevant.slice(0, 18).map(v => {
+          const tag = v.name.toLowerCase().includes('natural') || v.name.toLowerCase().includes('multilingual') ? '⭐ ' : '';
+          const cleanName = v.name.replace(/Microsoft |Online \(Natural\) - /g, '');
+          return '<option value="' + escapeHtml(v.voiceURI) + '">' + tag + escapeHtml(cleanName) + ' (' + escapeHtml(v.lang) + ')</option>';
+        }).join('');
+
+      if (APP.selectedVoiceURI) sel.value = APP.selectedVoiceURI;
+      updateVoiceQualityHint();
+    }
+
+    function updateVoiceQualityHint() {
+      const hint = document.getElementById('voiceQualityHint');
+      if (!hint) return;
+      const chosen = getBestTutorVoice();
+      if (!chosen) return;
+      const n = (chosen.name || '').toLowerCase();
+      const hasNeural = n.includes('natural') || n.includes('multilingual');
+      const isMaleBilingual = APP.profile.tutorGender === 'male' && isVoiceBilingualOrIndo(chosen);
+      if (!hasNeural || (APP.profile.tutorGender === 'male' && !isMaleBilingual)) {
+        hint.classList.remove('hidden');
+      } else {
+        hint.classList.add('hidden');
+      }
+    }
+
+    function onVoiceSelectChange() {
+      const sel = document.getElementById('voiceSelect');
+      APP.selectedVoiceURI = sel.value || '';
+      localStorage.setItem('fluent_voice_uri', APP.selectedVoiceURI);
+      updateVoiceQualityHint();
+      const chosen = getBestTutorVoice();
+      if (chosen) {
+        const sample = isVoiceBilingualOrIndo(chosen)
+          ? "Hey! Halo, aku siap nemenin kamu latihan bahasa Inggris santai hari ini."
+          : "Hey there! I'm ready to chat casually in English with you today.";
+        speakWithTutorVoice(sample);
+      }
+    }
+
+    function cleanSpeechText(str) {
+      return String(str || '')
+        .replace(/[*_`#"]/g, '')
+        .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function speakWithTutorVoice(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const cleaned = cleanSpeechText(text);
+      if (!cleaned) return;
+
+      const chosen = getBestTutorVoice();
+      const utter = new SpeechSynthesisUtterance(cleaned);
+      if (chosen) {
+        utter.voice = chosen;
+        utter.lang = chosen.lang;
+      } else {
+        utter.lang = 'en-US';
+      }
+      utter.rate = Number(APP.profile.speechRate) || 1.0;
+      utter.pitch = APP.profile.tutorGender === 'female' ? 1.03 : 0.97;
+
+      utter.onstart = () => {
+        document.getElementById('voicePulseRing').classList.remove('hidden');
+        const name = APP.profile.tutorGender === 'female' ? 'Naya' : 'Raka';
+        document.getElementById('voiceStatus').textContent = name + ' sedang berbicara...';
+      };
+      utter.onend = () => {
+        document.getElementById('voicePulseRing').classList.add('hidden');
+        document.getElementById('voiceStatus').textContent = 'Giliranmu! Tap to Speak.';
+      };
+      utter.onerror = () => {
+        document.getElementById('voicePulseRing').classList.add('hidden');
+        document.getElementById('voiceStatus').textContent = 'Giliranmu! Tap to Speak.';
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakEnglish(text) {
+      speakWithTutorVoice(text);
+    }
+
+    // 1 suara utuh langsung dari tutor — TIDAK pernah pindah ke suara perempuan Google terpisah
+    function speakTutorResponse(res) {
+      if (!res) return;
+      const chosen = getBestTutorVoice();
+      const canSpeakIndo = isVoiceBilingualOrIndo(chosen);
+      const speechText = (canSpeakIndo && res.replyBilingual) ? res.replyBilingual : res.reply;
+      speakWithTutorVoice(speechText);
+    }
+
+    function replayLastTutorReply() {
+      if (APP.lastTutorResponse) speakTutorResponse(APP.lastTutorResponse);
+      else speakWithTutorVoice(APP.lastTutorReply);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       const savedTheme = localStorage.getItem('fluent_theme') || 'orange';
-      const savedIndoVoice = localStorage.getItem('fluent_indo_voice');
-      if (savedIndoVoice !== null) APP.speakIndoFeedback = savedIndoVoice === '1';
-      updateIndoVoiceBtn();
-
-      loadBrowserVoices();
+      populateVoiceDropdown();
       if ('speechSynthesis' in window) {
-        window.speechSynthesis.onvoiceschanged = loadBrowserVoices;
+        window.speechSynthesis.onvoiceschanged = populateVoiceDropdown;
       }
 
       applyTheme(savedTheme, false);
@@ -815,14 +978,15 @@
       const apiBox = document.getElementById('apiKeyStatusBox');
       if (data.hasApiKey) {
         apiBox.className = 'p-4 rounded-2xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
-        apiBox.textContent = '✅ Gemini API Aktif — Penilaian kemampuan & level (A1–C1) terhubung ke Google Sheets & Gemini.';
+        apiBox.textContent = '✅ Gemini API Aktif — Mode Cepat & Penilaian Level (A1–C1) terhubung ke Google Sheets.';
       } else {
         apiBox.className = 'p-4 rounded-2xl text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800';
-        apiBox.textContent = 'ℹ️ Mode Demo Aktif — Tambahkan GEMINI_API_KEY di Project Settings → Script Properties pada Apps Script agar AI menilai otomatis.';
+        apiBox.textContent = 'ℹ️ Mode Demo Aktif — Tambahkan GEMINI_API_KEY di Project Settings → Script Properties.';
       }
 
       syncProfileUI();
       setupCharacterImages();
+      populateVoiceDropdown();
       renderLessons();
       renderVocabTable();
       renderLevelRoadmap();
@@ -905,24 +1069,28 @@
       });
 
       const duoEl = document.getElementById('imgHeroDuo');
-      if (duoEl && !duoEl.getAttribute('src')) {
-        duoEl.src = FALLBACK_AVATARS.duo;
-      }
+      if (duoEl && !duoEl.getAttribute('src')) duoEl.src = FALLBACK_AVATARS.duo;
 
       const isFemale = gender === 'female';
-      const label = isFemale ? 'AI Tutor (Female)' : 'AI Tutor (Male)';
+      const label = isFemale ? 'Naya — AI Buddy (Female)' : 'Raka — AI Buddy (Male)';
       document.getElementById('voiceTutorName').textContent = label;
       document.getElementById('chatTutorHeader').textContent = label;
+      const introName = document.getElementById('voiceIntroName');
+      if (introName) introName.textContent = isFemale ? 'Naya' : 'Raka';
       document.getElementById('tutorGreetingBubble').textContent = isFemale
-        ? '"Hey there! Ready for a chill English chat today?"'
-        : '"Hey! How\'s it going today? Ready to chat in English?"';
+        ? '"Hey! Aku Naya, yuk ngobrol santai pakai bahasa Inggris hari ini!"'
+        : '"Hey! Aku Raka, yuk ngobrol santai pakai bahasa Inggris hari ini!"';
     }
 
     function selectTutor(gender) {
       APP.profile.tutorGender = gender;
       APP.profile.tutorAvatarKey = gender;
+      // Reset pilihan suara manual saat ganti gender supaya otomatis pilih suara yang cocok
+      APP.selectedVoiceURI = '';
+      localStorage.removeItem('fluent_voice_uri');
       selectTutorVisualOnly(gender);
       applyActiveTutorImages();
+      populateVoiceDropdown();
       if (hasValidApiUrl()) {
         google.script.run.saveSettings({ tutorGender: gender, tutorAvatarKey: gender });
       }
@@ -933,6 +1101,7 @@
       if (key === 'male' || key === 'female') {
         APP.profile.tutorGender = key;
         selectTutorVisualOnly(key);
+        populateVoiceDropdown();
       }
       applyActiveTutorImages();
       if (hasValidApiUrl()) {
@@ -958,7 +1127,7 @@
       document.getElementById('heroLevelDesc').textContent = lv.desc || "Let's practice English today!";
 
       document.getElementById('voiceLevelPill').textContent = 'Level ' + lv.code + ' • ' + xp + ' XP';
-      document.getElementById('chatLevelSub').textContent = '● Online • Level ' + lv.code + ' (' + xp + ' XP) • Auto Penilaian & Koreksi Indo';
+      document.getElementById('chatLevelSub').textContent = '● Online • Level ' + lv.code + ' (' + xp + ' XP) • Koreksi Langsung';
 
       document.getElementById('homeLevelTitle').textContent = 'Level ' + lv.code + ' — ' + lv.name;
       document.getElementById('homeLevelBar').style.width = (lv.xpPercent || 0) + '%';
@@ -1089,127 +1258,11 @@
 
     function startQuickVoice() {
       switchTab('voice');
-      speakEnglish(APP.lastTutorReply);
-    }
-
-    function pickVoice(langCode, gender) {
-      const voices = APP.availableVoices.length
-        ? APP.availableVoices
-        : (('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : []);
-      if (!voices || !voices.length) return null;
-
-      const prefix = langCode.toLowerCase().slice(0, 2);
-      const exactMatches = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(langCode.toLowerCase()));
-      const langMatches = exactMatches.length
-        ? exactMatches
-        : voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
-      if (!langMatches.length) return null;
-
-      const femaleHints = ['female', 'samantha', 'zira', 'aria', 'jenny', 'sara', 'karen', 'victoria', 'gadis', 'damayanti'];
-      const maleHints = ['male', 'david', 'guy', 'mark', 'alex', 'daniel', 'andrew', 'ardi', 'andika'];
-      const hints = gender === 'female' ? femaleHints : maleHints;
-
-      const genderMatch = langMatches.find((v) =>
-        hints.some((h) => (v.name || '').toLowerCase().includes(h))
-      );
-      return genderMatch || langMatches[0];
-    }
-
-    function speakText(text, langCode) {
-      if (!('speechSynthesis' in window) || !text) return;
-      window.speechSynthesis.cancel();
-      const lang = langCode || 'en-US';
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = lang;
-      utter.rate = Number(APP.profile.speechRate) || 1.0;
-      const chosen = pickVoice(lang, APP.profile.tutorGender);
-      if (chosen) utter.voice = chosen;
-
-      utter.onstart = () => {
-        document.getElementById('voicePulseRing').classList.remove('hidden');
-        document.getElementById('voiceStatus').textContent =
-          lang.startsWith('id') ? 'AI Tutor memberi koreksi (ID)...' : 'AI Tutor sedang berbicara...';
-      };
-      utter.onend = () => {
-        document.getElementById('voicePulseRing').classList.add('hidden');
-        document.getElementById('voiceStatus').textContent = 'Giliranmu! Tap to Speak.';
-      };
-      utter.onerror = () => {
-        document.getElementById('voicePulseRing').classList.add('hidden');
-        document.getElementById('voiceStatus').textContent = 'Giliranmu! Tap to Speak.';
-      };
-      window.speechSynthesis.speak(utter);
-    }
-
-    function speakEnglish(text) {
-      speakText(text, 'en-US');
-    }
-
-    function speakTutorResponse(res) {
-      if (!('speechSynthesis' in window) || !res || !res.reply) return;
-      window.speechSynthesis.cancel();
-
-      const rate = Number(APP.profile.speechRate) || 1.0;
-      const queue = [{ text: res.reply, lang: 'en-US' }];
-
-      const hasCorrection = res.feedbackIndo && !res.feedbackIndo.startsWith('Debug Gemini API:');
-      if (APP.speakIndoFeedback && hasCorrection) {
-        queue.push({ text: res.feedbackIndo, lang: 'id-ID' });
-        if (res.betterVersion) {
-          queue.push({ text: res.betterVersion, lang: 'en-US' });
-        }
-      }
-
-      let idx = 0;
-      function playNext() {
-        if (idx >= queue.length) {
-          document.getElementById('voicePulseRing').classList.add('hidden');
-          document.getElementById('voiceStatus').textContent = 'Giliranmu! Tap to Speak.';
-          return;
-        }
-        const item = queue[idx++];
-        const utter = new SpeechSynthesisUtterance(item.text);
-        utter.lang = item.lang;
-        utter.rate = rate;
-        const chosen = pickVoice(item.lang, APP.profile.tutorGender);
-        if (chosen) utter.voice = chosen;
-
-        utter.onstart = () => {
-          document.getElementById('voicePulseRing').classList.remove('hidden');
-          document.getElementById('voiceStatus').textContent =
-            item.lang === 'id-ID' ? 'AI Tutor menjelaskan koreksi (ID)...' : 'AI Tutor sedang berbicara...';
-        };
-        utter.onend = playNext;
-        utter.onerror = playNext;
-        window.speechSynthesis.speak(utter);
-      }
-
-      playNext();
-    }
-
-    function replayLastTutorReply() {
-      if (APP.lastTutorResponse) {
-        speakTutorResponse(APP.lastTutorResponse);
-      } else {
-        speakEnglish(APP.lastTutorReply);
-      }
-    }
-
-    function updateIndoVoiceBtn() {
-      const btn = document.getElementById('btnIndoVoice');
-      if (!btn) return;
-      btn.textContent = APP.speakIndoFeedback ? '🇮🇩 Koreksi Suara: ON' : '🇮🇩 Koreksi Suara: OFF';
-    }
-
-    function toggleIndoFeedbackVoice() {
-      APP.speakIndoFeedback = !APP.speakIndoFeedback;
-      localStorage.setItem('fluent_indo_voice', APP.speakIndoFeedback ? '1' : '0');
-      updateIndoVoiceBtn();
-      showToast(APP.speakIndoFeedback ? 'Koreksi suara bahasa Indonesia aktif' : 'Hanya suara balasan Inggris');
+      speakWithTutorVoice(APP.lastTutorReply);
     }
 
     function toggleSpeechRate() {
-      const rates = [0.8, 1.0, 1.15];
+      const rates = [0.85, 1.0, 1.15];
       const next = rates[(rates.indexOf(Number(APP.profile.speechRate)) + 1) % rates.length];
       APP.profile.speechRate = next;
       document.getElementById('btnSpeechRate').textContent = '🔊 Speed: ' + next + 'x';
@@ -1222,7 +1275,7 @@
       const warn = document.getElementById('micWarning');
       if (!SpeechRec) {
         warn.classList.remove('hidden');
-        warn.textContent = 'Browser ini belum mendukung rekaman suara. Gunakan Google Chrome (Android/Desktop) atau Safari iOS terbaru.';
+        warn.textContent = 'Browser ini belum mendukung rekaman suara. Gunakan Microsoft Edge, Google Chrome, atau Safari terbaru.';
         return;
       }
       if (APP.isRecording && APP.recognition) {
@@ -1277,7 +1330,7 @@
 
       rec.onerror = (ev) => {
         const map = {
-          'not-allowed': 'Izin mikrofon ditolak. Pastikan dibuka lewat GitHub Pages dan izinkan mikrofon di pengaturan browser.',
+          'not-allowed': 'Izin mikrofon ditolak. Izinkan mikrofon di pengaturan browser.',
           'no-speech': 'Suara belum terdeteksi. Dekatkan mikrofon lalu coba bicara lagi.',
           'audio-capture': 'Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.',
           'network': 'Koneksi internet bermasalah saat mengenali suara.'
@@ -1299,9 +1352,8 @@
         }
       };
 
-      try {
-        rec.start();
-      } catch (err) {
+      try { rec.start(); }
+      catch (err) {
         APP.isRecording = false;
         warn.classList.remove('hidden');
         warn.textContent = 'Gagal memulai mikrofon: ' + err.message;
@@ -1324,20 +1376,23 @@
         escapeHtml(text) + '</div></div>'
       );
       wrap.scrollTop = wrap.scrollHeight;
-      document.getElementById('voiceStatus').textContent = 'AI Tutor menilai & membalas...';
+      const name = APP.profile.tutorGender === 'female' ? 'Naya' : 'Raka';
+      document.getElementById('voiceStatus').textContent = name + ' sedang merespons...';
       APP.voiceHistory.push({ role: 'user', text: text });
 
       google.script.run
         .withSuccessHandler((res) => {
-          APP.lastTutorReply = res.reply;
+          APP.lastTutorReply = res.replyBilingual || res.reply;
           APP.lastTutorResponse = res;
           APP.voiceHistory.push({ role: 'model', text: res.reply });
           if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
-          if (Array.isArray(res.evaluations)) { APP.evaluations = res.evaluations; renderEvaluationsTable(); }
-          renderTutorReplyBubble(wrap, res);
-          if (res.leveledUp) {
-            showToast('🎉 LEVEL UP! Kamu naik ke Level ' + res.newLevel + '!');
+          if (res.newEvaluation) {
+            APP.evaluations.unshift(res.newEvaluation);
+            APP.evaluations = APP.evaluations.slice(0, 12);
+            renderEvaluationsTable();
           }
+          renderTutorReplyBubble(wrap, res);
+          if (res.leveledUp) showToast('🎉 LEVEL UP! Kamu naik ke Level ' + res.newLevel + '!');
           speakTutorResponse(res);
         })
         .withFailureHandler((err) => {
@@ -1388,15 +1443,17 @@
         .withSuccessHandler((res) => {
           sendBtn.disabled = false;
           sendBtn.textContent = 'Send ➤';
-          APP.lastTutorReply = res.reply;
+          APP.lastTutorReply = res.replyBilingual || res.reply;
           APP.lastTutorResponse = res;
           APP.chatHistory.push({ role: 'model', text: res.reply });
           if (res.profile) { APP.profile = res.profile; syncProfileUI(); }
-          if (Array.isArray(res.evaluations)) { APP.evaluations = res.evaluations; renderEvaluationsTable(); }
-          renderTutorReplyBubble(wrap, res);
-          if (res.leveledUp) {
-            showToast('🎉 LEVEL UP! Kamu naik ke Level ' + res.newLevel + '!');
+          if (res.newEvaluation) {
+            APP.evaluations.unshift(res.newEvaluation);
+            APP.evaluations = APP.evaluations.slice(0, 12);
+            renderEvaluationsTable();
           }
+          renderTutorReplyBubble(wrap, res);
+          if (res.leveledUp) showToast('🎉 LEVEL UP! Kamu naik ke Level ' + res.newLevel + '!');
         })
         .withFailureHandler((err) => {
           sendBtn.disabled = false;
@@ -1415,18 +1472,21 @@
     function renderTutorReplyBubble(container, res) {
       const vocabJson = res.vocab ? encodeAttr(JSON.stringify(res.vocab)) : '';
       const safeBetter = encodeAttr(res.betterVersion || '');
-      const safeFeedback = encodeAttr(res.feedbackIndo || '');
+      const chosen = getBestTutorVoice();
+      const canSpeakIndo = isVoiceBilingualOrIndo(chosen);
+
+      // Tampilkan langsung ucapan natural tutor (bilingual santai jika ada koreksi)
+      const mainText = res.replyBilingual || res.reply;
+      const audioText = (canSpeakIndo && res.replyBilingual) ? res.replyBilingual : res.reply;
+      const safeAudio = encodeAttr(audioText || '');
 
       const feedbackHtml = (res.betterVersion || res.feedbackIndo)
-        ? '<div class="feedback-box mt-2.5 p-3 rounded-xl text-xs space-y-1.5">' +
+        ? '<div class="feedback-box mt-2.5 p-2.5 rounded-xl text-xs space-y-1">' +
           (res.betterVersion
-            ? '<div class="flex items-start justify-between gap-2"><p class="font-bold">✨ Biar makin natural: "' + escapeHtml(res.betterVersion) + '"</p>' +
-              '<button onclick="speakEnglish(decodeURIComponent(\'' + safeBetter + '\'))" class="shrink-0 px-1.5 py-0.5 rounded-md bg-amber-200/60 text-[11px] font-bold" title="Dengar versi natural">🔊</button></div>'
+            ? '<div class="flex items-start justify-between gap-2"><p class="font-bold">✨ Versi natural: "' + escapeHtml(res.betterVersion) + '"</p>' +
+              '<button onclick="speakWithTutorVoice(decodeURIComponent(\'' + safeBetter + '\'))" class="shrink-0 px-1.5 py-0.5 rounded-md bg-amber-200/60 text-[11px] font-bold" title="Dengar contoh kalimat">🔊</button></div>'
             : '') +
-          (res.feedbackIndo
-            ? '<div class="flex items-start justify-between gap-2"><p class="leading-relaxed">🇮🇩 ' + escapeHtml(res.feedbackIndo) + '</p>' +
-              '<button onclick="speakText(decodeURIComponent(\'' + safeFeedback + '\'), \'id-ID\')" class="shrink-0 px-1.5 py-0.5 rounded-md bg-amber-200/60 text-[11px] font-bold" title="Dengar koreksi bahasa Indonesia">🔊</button></div>'
-            : '') +
+          (res.feedbackIndo ? '<p class="leading-relaxed opacity-90">' + escapeHtml(res.feedbackIndo) + '</p>' : '') +
           '</div>'
         : '';
 
@@ -1447,12 +1507,12 @@
           '<button onclick="saveVocabFromChip(\'' + vocabJson + '\', this)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">+ Simpan</button></div>'
         : '';
 
-      const safeReply = encodeAttr(res.reply || '');
+      const showTranslation = res.translation && mainText === res.reply;
       container.insertAdjacentHTML('beforeend',
         '<div class="flex items-start gap-2.5 max-w-2xl"><div class="glass-card rounded-2xl rounded-tl-none p-4 w-full">' +
-        '<div class="flex items-start justify-between gap-2"><p class="text-sm font-medium leading-relaxed">' + escapeHtml(res.reply) + '</p>' +
-        '<button onclick="speakEnglish(decodeURIComponent(\'' + safeReply + '\'))" class="shrink-0 p-1.5 rounded-lg surface-subtle text-xs" title="Dengar balasan">🔊</button></div>' +
-        '<p class="text-xs text-muted mt-1.5 italic">' + escapeHtml(res.translation || '') + '</p>' +
+        '<div class="flex items-start justify-between gap-2"><p class="text-sm font-medium leading-relaxed">' + escapeHtml(mainText) + '</p>' +
+        '<button onclick="speakWithTutorVoice(decodeURIComponent(\'' + safeAudio + '\'))" class="shrink-0 p-1.5 rounded-lg surface-subtle text-xs" title="Dengar suara tutor">🔊</button></div>' +
+        (showTranslation ? '<p class="text-xs text-muted mt-1.5 italic">' + escapeHtml(res.translation) + '</p>' : '') +
         feedbackHtml + evalHtml + vocabHtml + '</div></div>'
       );
       container.scrollTop = container.scrollHeight;
@@ -1460,7 +1520,7 @@
 
     function saveVocabFromChip(encoded, btn) {
       const item = JSON.parse(decodeURIComponent(encoded));
-      item.tutor = APP.profile.tutorGender === 'female' ? 'AI Tutor (Female)' : 'AI Tutor (Male)';
+      item.tutor = APP.profile.tutorGender === 'female' ? 'Naya (Female)' : 'Raka (Male)';
       btn.disabled = true;
       btn.textContent = 'Tersimpan ✓';
       google.script.run
@@ -1492,7 +1552,7 @@
           '<h3 class="font-extrabold text-base">' + escapeHtml(l.title) + '</h3>' +
           '<div class="mt-3 p-3.5 rounded-2xl surface-subtle border border-orange-200/60">' +
           '<div class="flex items-center justify-between gap-2"><p class="text-sm font-bold">"' + escapeHtml(l.phrase) + '"</p>' +
-          '<button onclick="speakEnglish(decodeURIComponent(\'' + safePhrase + '\'))" class="px-2.5 py-1 rounded-lg glass-card text-xs font-bold">🔊 Dengar</button></div>' +
+          '<button onclick="speakWithTutorVoice(decodeURIComponent(\'' + safePhrase + '\'))" class="px-2.5 py-1 rounded-lg glass-card text-xs font-bold">🔊 Dengar</button></div>' +
           '<p class="text-xs text-muted mt-1">' + escapeHtml(l.meaning) + '</p></div>' +
           '<p class="text-xs text-muted mt-2.5">💡 ' + escapeHtml(l.tip) + '</p></div>' +
           '<div class="flex gap-2">' +
@@ -1579,7 +1639,7 @@
         return '<tr><td class="py-3 pr-4 font-bold">' + escapeHtml(v.word) + '</td>' +
           '<td class="py-3 pr-4">' + escapeHtml(v.meaning) + '</td>' +
           '<td class="py-3 pr-4 text-xs text-muted italic">' + escapeHtml(v.example) + '</td>' +
-          '<td class="py-3"><button onclick="speakEnglish(decodeURIComponent(\'' + safeWord + '\'))" class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-bold">🔊</button></td></tr>';
+          '<td class="py-3"><button onclick="speakWithTutorVoice(decodeURIComponent(\'' + safeWord + '\'))" class="px-2.5 py-1 rounded-lg surface-subtle text-xs font-bold">🔊</button></td></tr>';
       }).join('');
     }
 
@@ -1597,8 +1657,11 @@
       google.script.run
         .withSuccessHandler((profile) => {
           APP.profile = profile;
+          APP.selectedVoiceURI = '';
+          localStorage.removeItem('fluent_voice_uri');
           syncProfileUI();
           applyActiveTutorImages();
+          populateVoiceDropdown();
           showToast('Pengaturan tersimpan!');
         })
         .withFailureHandler((err) => showToast('Gagal menyimpan: ' + err.message))
